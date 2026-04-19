@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Low-Carb Meal Plan Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-white: #fefaf4;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --sage: #6b8c6e;
+    --sage-light: #a8c5ab;
+    --dusty-rose: #c97d7d;
+    --brown: #5a3e28;
+    --ink: #2c2011;
+    --border: #e2cfa8;
+    --card-bg: rgba(255,255,255,0.65);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(200,146,42,0.09) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
+    font-family: 'Lato', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 1100px; margin: 0 auto; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .icon-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.2rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+  }
+
+  header h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-top: 0.3rem;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    color: #a07850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+  }
+
+  /* INTRO NOTE */
+  .intro-note {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sage);
+    border-radius: 8px;
+    padding: 1.3rem 1.6rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.93rem;
+    color: #5a4a35;
+    line-height: 1.65;
+  }
+
+  /* BACK LINK */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding: 0.6rem 1rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--sage);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .back-link:hover {
+    background: var(--sage);
+    color: var(--cream);
+    border-color: var(--sage);
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .section-header .line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* MEAL PLAN CARDS */
+  .meal-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .meal-plan-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0;
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .meal-plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(90, 62, 40, 0.12);
+    border-color: var(--gold);
+  }
+
+  .meal-plan-header {
+    background: linear-gradient(135deg, var(--brown), #6d4a2e);
+    color: var(--cream);
+    padding: 1.5rem 1.8rem;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .meal-plan-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+
+  .meal-plan-header .plan-subtitle {
+    font-size: 0.78rem;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .meal-plan-body {
+    padding: 1.8rem;
+  }
+
+  .macro-strip {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+  }
+
+  .macro-item {
+    text-align: center;
+  }
+
+  .macro-value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--brown);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .macro-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  .week-summary {
+    margin-bottom: 1.2rem;
+  }
+
+  .week-summary h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--brown);
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+
+  .day-list {
+    list-style: none;
+  }
+
+  .day-item {
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+    color: #5a4a35;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .day-item:last-child {
+    border-bottom: none;
+  }
+
+  .day-name {
+    font-weight: 700;
+    color: var(--brown);
+    min-width: 70px;
+  }
+
+  .day-meal {
+    flex: 1;
+  }
+
+  .shopping-link {
+    display: block;
+    text-align: center;
+    padding: 0.8rem;
+    background: var(--sage);
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .shopping-link:hover {
+    background: var(--brown);
+  }
+
+  /* RECIPE GRID */
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .recipe-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+    border-top: 3px solid var(--sage);
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(90, 62, 40, 0.1);
+    border-top-color: var(--gold);
+  }
+
+  .recipe-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--brown);
+    margin-bottom: 0.6rem;
+  }
+
+  .recipe-meta {
+    font-size: 0.78rem;
+    color: var(--sage);
+    line-height: 1.5;
+  }
+
+  .recipe-meta div {
+    padding: 0.2rem 0;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: #b89a6a;
+    font-style: italic;
+  }
+
+  footer a {
+    color: var(--sage);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    header h1 { font-size: 2.2rem; }
+    .meal-plan-grid { grid-template-columns: 1fr; }
+    .macro-strip { flex-direction: column; gap: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a href="../index.html" class="back-link">← Back to All Recipes</a>
+
+  <header>
+    <div class="icon-row">🥑 🥩 🥦 🧈</div>
+    <h1>Low-Carb Meal Plans<em>High Fat, Moderate Protein</em></h1>
+    <p class="subtitle">Keto-Friendly · Macro-Balanced · Delicious</p>
+  </header>
+
+  <div class="intro-note">
+    Four complete low-carb, high-fat meal plans designed to help you stay in ketosis while enjoying delicious, satisfying meals. Each plan includes daily macro breakdowns, detailed recipes, and comprehensive shopping lists. Choose from custom plans targeting 5g carbs daily, or try our pork chop-centric week for variety.
+  </div>
+
+  <!-- MEAL PLANS -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Meal Plans</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="meal-plan-grid">
+
+      <!-- PLAN 1: Custom Week 1 -->
+      <div class="meal-plan-card">
+        <div class="meal-plan-header">
+          <h3>Custom Low Carb - Week 1</h3>
+          <div class="plan-subtitle">7-Day Plan</div>
+        </div>
+        <div class="meal-plan-body">
+          <div class="macro-strip">
+            <div class="macro-item">
+              <span class="macro-value">5g</span>
+              <span class="macro-label">Carbs</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">20g</span>
+              <span class="macro-label">Protein</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">47g</span>
+              <span class="macro-label">Fat</span>
+            </div>
+          </div>
+
+          <div class="week-summary">
+            <h4>Weekly Menu</h4>
+            <ul class="day-list">
+              <li class="day-item"><span class="day-name">Monday</span><span class="day-meal">Chicken Thigh with Creamy Spinach</span></li>
+              <li class="day-item"><span class="day-name">Tuesday</span><span class="day-meal">Pork Chop with Cauliflower Mash</span></li>
+              <li class="day-item"><span class="day-name">Wednesday</span><span class="day-meal">Sirloin Steak with Garlic Butter Mushrooms</span></li>
+              <li class="day-item"><span class="day-name">Thursday</span><span class="day-meal">Chorizo and Egg Scramble</span></li>
+              <li class="day-item"><span class="day-name">Friday</span><span class="day-meal">Ribeye Steak with Asparagus</span></li>
+              <li class="day-item"><span class="day-name">Saturday</span><span class="day-meal">Bacon-Wrapped Pork Belly with Brussels Sprouts</span></li>
+              <li class="day-item"><span class="day-name">Sunday</span><span class="day-meal">Ground Beef Stuffed Bell Pepper</span></li>
+            </ul>
+          </div>
+
+          <a href="#shopping-week1" class="shopping-link">View Shopping List</a>
+        </div>
+      </div>
+
+      <!-- PLAN 2: Custom Week 2 -->
+      <div class="meal-plan-card">
+        <div class="meal-plan-header">
+          <h3>Custom Low Carb - Week 2</h3>
+          <div class="plan-subtitle">7-Day Plan</div>
+        </div>
+        <div class="meal-plan-body">
+          <div class="macro-strip">
+            <div class="macro-item">
+              <span class="macro-value">5g</span>
+              <span class="macro-label">Carbs</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">20g</span>
+              <span class="macro-label">Protein</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">47g</span>
+              <span class="macro-label">Fat</span>
+            </div>
+          </div>
+
+          <div class="week-summary">
+            <h4>Weekly Menu</h4>
+            <ul class="day-list">
+              <li class="day-item"><span class="day-name">Monday</span><span class="day-meal">Bacon-Wrapped Chicken Thighs with Zucchini Noodles</span></li>
+              <li class="day-item"><span class="day-name">Tuesday</span><span class="day-meal">Pork Chop with Creamy Mushroom Sauce</span></li>
+              <li class="day-item"><span class="day-name">Wednesday</span><span class="day-meal">Chorizo-Stuffed Bell Peppers</span></li>
+              <li class="day-item"><span class="day-name">Thursday</span><span class="day-meal">Ribeye Steak with Garlic Butter Broccoli</span></li>
+              <li class="day-item"><span class="day-name">Friday</span><span class="day-meal">Ground Beef Taco Bowl</span></li>
+              <li class="day-item"><span class="day-name">Saturday</span><span class="day-meal">Pork Belly with Cauliflower Rice</span></li>
+              <li class="day-item"><span class="day-name">Sunday</span><span class="day-meal">Chicken and Chorizo Skillet</span></li>
+            </ul>
+          </div>
+
+          <a href="#shopping-week2" class="shopping-link">View Shopping List</a>
+        </div>
+      </div>
+
+      <!-- PLAN 3: Weekly Low Carb Plan -->
+      <div class="meal-plan-card">
+        <div class="meal-plan-header">
+          <h3>Weekly Low Carb Plan</h3>
+          <div class="plan-subtitle">Whole Foods Focused</div>
+        </div>
+        <div class="meal-plan-body">
+          <div class="macro-strip">
+            <div class="macro-item">
+              <span class="macro-value">5g</span>
+              <span class="macro-label">Carbs</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">20g</span>
+              <span class="macro-label">Protein</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">55g</span>
+              <span class="macro-label">Fat</span>
+            </div>
+          </div>
+
+          <div class="week-summary">
+            <h4>Weekly Menu</h4>
+            <ul class="day-list">
+              <li class="day-item"><span class="day-name">Monday</span><span class="day-meal">Baked Chicken Thigh with Sautéed Greens</span></li>
+              <li class="day-item"><span class="day-name">Tuesday</span><span class="day-meal">Beef Ribeye Steak with Spinach Salad</span></li>
+              <li class="day-item"><span class="day-name">Wednesday</span><span class="day-meal">Pork Belly with Cauliflower Mash</span></li>
+              <li class="day-item"><span class="day-name">Thursday</span><span class="day-meal">Chicken Breast with Broccoli</span></li>
+              <li class="day-item"><span class="day-name">Friday</span><span class="day-meal">Ground Beef with Asparagus</span></li>
+              <li class="day-item"><span class="day-name">Saturday</span><span class="day-meal">Duck Breast with Mixed Greens</span></li>
+              <li class="day-item"><span class="day-name">Sunday</span><span class="day-meal">Lamb Chops with Brussels Sprouts</span></li>
+            </ul>
+          </div>
+
+          <a href="#shopping-weekly" class="shopping-link">View Shopping List</a>
+        </div>
+      </div>
+
+      <!-- PLAN 4: Pork Chop-Centric Plan -->
+      <div class="meal-plan-card">
+        <div class="meal-plan-header">
+          <h3>Pork Chop-Centric Plan</h3>
+          <div class="plan-subtitle">7 Days of Pork Perfection</div>
+        </div>
+        <div class="meal-plan-body">
+          <div class="macro-strip">
+            <div class="macro-item">
+              <span class="macro-value">5g</span>
+              <span class="macro-label">Carbs</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">20g</span>
+              <span class="macro-label">Protein</span>
+            </div>
+            <div class="macro-item">
+              <span class="macro-value">55g</span>
+              <span class="macro-label">Fat</span>
+            </div>
+          </div>
+
+          <div class="week-summary">
+            <h4>Weekly Menu</h4>
+            <ul class="day-list">
+              <li class="day-item"><span class="day-name">Monday</span><span class="day-meal">Classic Pork Chop with Sautéed Spinach</span></li>
+              <li class="day-item"><span class="day-name">Tuesday</span><span class="day-meal">Pork Chop with Mushroom Sauce</span></li>
+              <li class="day-item"><span class="day-name">Wednesday</span><span class="day-meal">Herb-Crusted Pork Chop with Brussels Sprouts</span></li>
+              <li class="day-item"><span class="day-name">Thursday</span><span class="day-meal">Pork Chop with Garlic Butter</span></li>
+              <li class="day-item"><span class="day-name">Friday</span><span class="day-meal">Asian-Inspired Pork Chop</span></li>
+              <li class="day-item"><span class="day-name">Saturday</span><span class="day-meal">Pork Chop with Creamy Spinach</span></li>
+              <li class="day-item"><span class="day-name">Sunday</span><span class="day-meal">BBQ-Rubbed Pork Chop</span></li>
+            </ul>
+          </div>
+
+          <a href="#shopping-pork" class="shopping-link">View Shopping List</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INDIVIDUAL RECIPES -->
+  <div class="section">
+    <div class="section-header">
+      <h2>All Recipes</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-grid">
+
+      <a href="../sides/creamy-spinach.html" class="recipe-card">
+        <h4>Creamy Spinach</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 10 mins total</div>
+          <div>🥬 1g carbs, 1g protein, 0g fat</div>
+          <div>📊 Per cup serving</div>
+        </div>
+      </a>
+
+      <a href="../sides/cauliflower-mash.html" class="recipe-card">
+        <h4>Cauliflower Mash</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 15 mins total</div>
+          <div>🥦 3g carbs, 2g protein, 0g fat</div>
+          <div>📊 Per cup serving</div>
+        </div>
+      </a>
+
+      <a href="../sides/garlic-butter-mushrooms.html" class="recipe-card">
+        <h4>Garlic Butter Mushrooms</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 10 mins total</div>
+          <div>🍄 2g carbs, 2g protein, 0g fat</div>
+          <div>📊 Per cup serving</div>
+        </div>
+      </a>
+
+      <a href="../sides/garlic-butter-broccoli.html" class="recipe-card">
+        <h4>Garlic Butter Broccoli</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 10 mins total</div>
+          <div>🥦 4g carbs, 2g protein, 0g fat</div>
+          <div>📊 Per cup serving</div>
+        </div>
+      </a>
+
+      <a href="../sides/cauliflower-rice.html" class="recipe-card">
+        <h4>Cauliflower Rice</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 10 mins total</div>
+          <div>🍚 3g carbs, 2g protein, 0g fat</div>
+          <div>📊 Per cup serving</div>
+        </div>
+      </a>
+
+      <a href="../dinner/ground-beef-stuffed-bell-pepper.html" class="recipe-card">
+        <h4>Ground Beef Stuffed Bell Pepper</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 30-35 mins total</div>
+          <div>🫑 4g carbs, 32g protein, 46g fat</div>
+          <div>📊 Per serving</div>
+        </div>
+      </a>
+
+      <a href="../dinner/bacon-wrapped-chicken-thighs.html" class="recipe-card">
+        <h4>Bacon-Wrapped Chicken Thighs</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 25-30 mins total</div>
+          <div>🍗 4g carbs, 39g protein, 52g fat</div>
+          <div>📊 Per serving</div>
+        </div>
+      </a>
+
+      <a href="../dinner/creamy-mushroom-sauce.html" class="recipe-card">
+        <h4>Creamy Mushroom Sauce</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 15 mins total</div>
+          <div>🍄 4g carbs, 33g protein, 37g fat</div>
+          <div>📊 Pairs with pork chop</div>
+        </div>
+      </a>
+
+      <a href="../dinner/chorizo-stuffed-bell-peppers.html" class="recipe-card">
+        <h4>Chorizo-Stuffed Bell Peppers</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 25-30 mins total</div>
+          <div>🫑 4.5g carbs, 29g protein, 39g fat</div>
+          <div>📊 Per serving</div>
+        </div>
+      </a>
+
+      <a href="../dinner/ground-beef-taco-bowl.html" class="recipe-card">
+        <h4>Ground Beef Taco Bowl</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 15 mins total</div>
+          <div>🌮 2g carbs, 31g protein, 40g fat</div>
+          <div>📊 Per serving</div>
+        </div>
+      </a>
+
+      <a href="../dinner/chicken-and-chorizo-skillet.html" class="recipe-card">
+        <h4>Chicken and Chorizo Skillet</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 20 mins total</div>
+          <div>🍳 3.5g carbs, 40g protein, 52g fat</div>
+          <div>📊 Per serving</div>
+        </div>
+      </a>
+
+      <a href="../snacks/crab-stuffed-mushrooms.html" class="recipe-card">
+        <h4>Crab-Stuffed Mushrooms</h4>
+        <div class="recipe-meta">
+          <div>⏱️ 25-30 mins total</div>
+          <div>🦀 4g carbs, 39g protein, 53g fat</div>
+          <div>📊 Per serving with salad</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SHOPPING LISTS -->
+  <div class="section" id="shopping-week1">
+    <div class="section-header">
+      <h2>Shopping Lists</h2>
+      <div class="line"></div>
+    </div>
+
+    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem;">
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brown); margin-bottom: 1.5rem; border-bottom: 2px solid var(--gold); padding-bottom: 0.8rem;">Week 1 - Custom Low Carb Plan</h3>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Proteins</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chicken thigh with skin (6 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork chop (5 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Sirloin steak (4 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chorizo (3 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ribeye steak (4 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork belly (3 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ground beef (4 oz)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Vegetables</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Spinach (2 cups)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cauliflower (2 cups)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Mushrooms (2 cups)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Asparagus (1 cup)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Brussels sprouts (1 cup)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bell peppers (2)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Fats & Dairy</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Heavy cream</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Avocados (2-3)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Butter</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Olive oil</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Macadamia nuts</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Almonds</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cheddar cheese</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cream cheese</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bacon (if needed)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Other</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Garlic</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Salt and pepper</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Eggs (2 large)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; margin-bottom: 2rem;" id="shopping-week2">
+      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--brown); margin-bottom: 1.5rem; border-bottom: 2px solid var(--gold); padding-bottom: 0.8rem;">Week 2 - Custom Low Carb Plan</h3>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Proteins</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chicken thigh with skin (8 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork chops (10 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chorizo (5 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ribeye steak (4 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ground beef (4 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork belly (3 oz)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bacon (if needed)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Vegetables</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Zucchini (2 medium)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Mushrooms (2 cups)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Spinach (2 cups)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bell peppers (3)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Broccoli (1 cup)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cauliflower (2 cups)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Lettuce (1/4 cup)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Fats & Dairy</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Heavy cream</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Avocados (2-3)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Butter</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Olive oil</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cream cheese</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cheddar cheese</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Sour cream</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Queso fresco</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Almonds</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Other</h4>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Eggs (if needed)</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Garlic</li>
+            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Salt and pepper</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    Family Recipes Collection · Made with love in Frederick, MD<br>
+    <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>
