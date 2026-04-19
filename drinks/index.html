@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drinks — Recipes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-white: #fefaf4;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --sage: #6b8c6e;
+    --sage-light: #a8c5ab;
+    --dusty-rose: #c97d7d;
+    --amber: #b8701f;
+    --brown: #5a3e28;
+    --ink: #2c2011;
+    --border: #e2cfa8;
+    --card-bg: rgba(255,255,255,0.65);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(184,112,31,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
+    font-family: 'Lato', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.2rem;
+    padding-left: 0.2rem;
+  }
+  .breadcrumb a {
+    color: var(--sage);
+    border-bottom: 1px dotted var(--sage-light);
+    padding-bottom: 1px;
+    transition: color 0.2s;
+  }
+  .breadcrumb a:hover { color: var(--gold); }
+  .breadcrumb .sep { margin: 0 0.5rem; color: var(--border); }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .glass-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.2rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+  }
+
+  header h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-top: 0.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    color: #a07850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 1rem;
+  }
+
+  /* QUICK NAV */
+  .quick-nav-wrap {
+    margin-bottom: 2.5rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .quick-nav-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .quick-nav-group:last-child { margin-bottom: 0; }
+
+  .quick-nav-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    margin-right: 0.5rem;
+  }
+
+  .quick-nav-group a {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--brown);
+    padding: 0.22rem 0.8rem;
+    border-radius: 999px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .quick-nav-group a:hover {
+    background: var(--gold);
+    color: var(--cream);
+    font-style: normal;
+  }
+
+  /* CATEGORY SECTION */
+  .category-header {
+    text-align: center;
+    margin: 2.5rem 0 1.8rem;
+  }
+
+  .category-header .ornament {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .category-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--brown);
+    font-style: italic;
+  }
+
+  .category-header p {
+    font-size: 0.82rem;
+    color: var(--sage);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  /* RECIPE CARD */
+  .recipe {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 18px rgba(90,62,40,0.06);
+    scroll-margin-top: 1rem;
+  }
+
+  .recipe-header {
+    color: var(--cream);
+    padding: 1.6rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* per-drink header gradients */
+  .recipe.rum       .recipe-header { background: linear-gradient(135deg, #5a3e28 0%, #b8701f 100%); }
+  .recipe.rum-light .recipe-header { background: linear-gradient(135deg, #6b8c6e 0%, #b8701f 100%); }
+  .recipe.rum-dark  .recipe-header { background: linear-gradient(135deg, #2c2011 0%, #5a3e28 100%); }
+  .recipe.whiskey   .recipe-header { background: linear-gradient(135deg, #3d2817 0%, #8b4513 100%); }
+  .recipe.tequila   .recipe-header { background: linear-gradient(135deg, #6b8c6e 0%, #c8922a 100%); }
+  .recipe.gin       .recipe-header { background: linear-gradient(135deg, #8b1a1a 0%, #c97d7d 100%); }
+  .recipe.vodka     .recipe-header { background: linear-gradient(135deg, #4a5d4c 0%, #a8c5ab 100%); }
+
+  .recipe-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .recipe-header h2 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  .badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(253,246,236,0.2);
+    color: var(--cream);
+    border: 1px solid rgba(253,246,236,0.3);
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .recipe-body {
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2rem;
+  }
+
+  @media (max-width: 700px) {
+    .recipe-body { grid-template-columns: 1fr; }
+    .recipe-header h2 { font-size: 1.5rem; }
+    header h1 { font-size: 2.2rem; }
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ingredients {
+    background: rgba(200,146,42,0.05);
+    border-left: 3px solid var(--gold-light);
+    padding: 1.2rem 1.4rem;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .ingredients ul { list-style: none; }
+
+  .ingredients li {
+    font-size: 0.95rem;
+    padding: 0.35rem 0;
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 0.7rem;
+    align-items: baseline;
+    border-bottom: 1px dashed var(--border);
+    line-height: 1.35;
+  }
+
+  .ingredients li:last-child { border-bottom: none; }
+
+  .amount {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  .method ol {
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .method li {
+    counter-increment: step;
+    padding: 0.7rem 0 0.7rem 2.4rem;
+    position: relative;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .method li:last-child { border-bottom: none; }
+
+  .method li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    background: var(--sage);
+    color: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .garnish-note {
+    margin-top: 1.2rem;
+    padding: 0.9rem 1.1rem;
+    background: rgba(201,125,125,0.1);
+    border-left: 3px solid var(--dusty-rose);
+    border-radius: 0 4px 4px 0;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--brown);
+  }
+
+  .garnish-note strong {
+    font-style: normal;
+    font-family: 'Playfair Display', serif;
+    color: var(--dusty-rose);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--sage);
+    letter-spacing: 0.05em;
+  }
+
+  footer a {
+    color: var(--gold);
+    border-bottom: 1px dotted var(--gold-light);
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="breadcrumb">
+    <a href="../">Recipes</a><span class="sep">•</span>Drinks
+  </div>
+
+  <header>
+    <div class="glass-row">🍹 🥃 🍸</div>
+    <h1>Drinks<em>from the home bar</em></h1>
+    <div class="subtitle">Cocktails · Classics · Handwritten</div>
+  </header>
+
+  <nav class="quick-nav-wrap">
+    <div class="quick-nav-group">
+      <span class="quick-nav-label">Rum</span>
+      <a href="#mai-tai">Mai Tai</a>
+      <a href="#mojito">Mojito</a>
+      <a href="#rum-rickey">Rum Rickey</a>
+      <a href="#daiquiri">Daiquiri</a>
+      <a href="#dark-n-stormy">Dark 'n' Stormy</a>
+      <a href="#pina-colada">Piña Colada</a>
+    </div>
+    <div class="quick-nav-group">
+      <span class="quick-nav-label">Classics</span>
+      <a href="#old-fashioned">Old Fashioned</a>
+      <a href="#margarita">Margarita</a>
+      <a href="#negroni">Negroni</a>
+      <a href="#moscow-mule">Moscow Mule</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RUM DRINKS
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="category-header">
+    <div class="ornament">❦ &nbsp; ❦ &nbsp; ❦</div>
+    <h2>Rum Drinks</h2>
+    <p>Tropical, spiced, bright</p>
+  </section>
+
+  <!-- MAI TAI -->
+  <article id="mai-tai" class="recipe rum">
+    <div class="recipe-header">
+      <h2>Mai Tai<em>Tropical · Rum-forward</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">5 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>Light rum</span></li>
+          <li><span class="amount">2 oz</span><span>Dark rum</span></li>
+          <li><span class="amount">2 oz</span><span>Passion fruit juice</span></li>
+          <li><span class="amount">1 oz</span><span>Orange juice</span></li>
+          <li><span class="amount">½</span><span>Lime, juiced</span></li>
+          <li><span class="amount">1 tbsp</span><span>Simple syrup</span></li>
+          <li><span class="amount">1 tbsp</span><span>Grenadine</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Fill a cocktail shaker with ice. Add both rums, passion fruit juice, orange juice, fresh lime juice, and simple syrup.</li>
+          <li>Shake vigorously for 10–15 seconds until well chilled and the outside of the shaker frosts.</li>
+          <li>Strain into a rocks or hurricane glass filled with fresh crushed ice.</li>
+          <li>Slowly float the grenadine over the back of a bar spoon so it sinks and creates the sunset layer at the bottom.</li>
+          <li>Garnish with an orange slice and a cherry. Serve with a straw.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Orange slice with a maraschino cherry — speared together on a pick or perched on the rim.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MOJITO -->
+  <article id="mojito" class="recipe rum-light">
+    <div class="recipe-header">
+      <h2>Mojito<em>Cuban · Minty · Effervescent</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">5 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>White rum</span></li>
+          <li><span class="amount">1 oz</span><span>Fresh lime juice</span></li>
+          <li><span class="amount">2 tsp</span><span>Sugar (or ¾ oz simple syrup)</span></li>
+          <li><span class="amount">8–10</span><span>Fresh mint leaves</span></li>
+          <li><span class="amount">3–4 oz</span><span>Club soda, to top</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>In the bottom of a tall (highball or Collins) glass, add mint leaves and sugar.</li>
+          <li>Gently muddle 4–5 times to release the mint oils — press and twist, don't pulverize. Bruised leaves are bitter.</li>
+          <li>Add lime juice and rum. Fill the glass two-thirds with crushed ice and stir briefly.</li>
+          <li>Top with club soda, add more crushed ice to fill, and give one gentle stir.</li>
+          <li>Garnish with a fresh mint sprig (slap it first to release aroma) and a lime wheel.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Fat mint sprig and a lime wheel. A short straw tucked beside the mint makes every sip smell like a garden.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- RUM RICKEY -->
+  <article id="rum-rickey" class="recipe rum-light">
+    <div class="recipe-header">
+      <h2>Rum Rickey<em>Simple · Crisp · Sessionable</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">2 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>White or gold rum</span></li>
+          <li><span class="amount">½ oz</span><span>Fresh lime juice</span></li>
+          <li><span class="amount">3–4 oz</span><span>Club soda, to top</span></li>
+          <li><span class="amount">—</span><span>Lime wedge</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Fill a highball glass with ice.</li>
+          <li>Pour in the rum and fresh lime juice.</li>
+          <li>Top with cold club soda.</li>
+          <li>Stir gently once to combine — don't over-stir or you'll knock the fizz out.</li>
+          <li>Drop in a lime wedge after giving it a squeeze.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Lime wedge — that's it. The Rickey is meant to be bare and refreshing. No sugar traditionally, but add ½ oz simple syrup if you want it sweeter.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- DAIQUIRI -->
+  <article id="daiquiri" class="recipe rum-light">
+    <div class="recipe-header">
+      <h2>Daiquiri<em>Classic · Tart · Three-ingredient</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">3 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>White rum</span></li>
+          <li><span class="amount">1 oz</span><span>Fresh lime juice</span></li>
+          <li><span class="amount">¾ oz</span><span>Simple syrup</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Chill a coupe or cocktail glass by filling with ice water while you prep.</li>
+          <li>Add rum, fresh lime juice, and simple syrup to a cocktail shaker with ice.</li>
+          <li>Shake hard for 12–15 seconds — you want it cold and a little foamy on top.</li>
+          <li>Dump the ice water from the coupe and double-strain the drink in.</li>
+          <li>Serve up. No ice, no garnish needed — though a thin lime wheel on the rim looks nice.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Optional lime wheel. The classic is three ingredients served naked — let the rum do the talking.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- DARK 'N' STORMY -->
+  <article id="dark-n-stormy" class="recipe rum-dark">
+    <div class="recipe-header">
+      <h2>Dark 'n' Stormy<em>Bermudian · Ginger · Layered</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">3 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>Dark rum (Gosling's Black Seal is traditional)</span></li>
+          <li><span class="amount">½ oz</span><span>Fresh lime juice (optional)</span></li>
+          <li><span class="amount">4–5 oz</span><span>Ginger beer (spicy, not ginger ale)</span></li>
+          <li><span class="amount">—</span><span>Lime wedge</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Fill a highball glass with ice.</li>
+          <li>Add ginger beer and lime juice if using.</li>
+          <li>Slowly pour the dark rum over the back of a bar spoon so it floats on top in a dark cloud.</li>
+          <li>Do <em>not</em> stir — the layered look is the whole point. Give guests a stir stick so they can mix before drinking.</li>
+          <li>Garnish with a lime wedge on the rim.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Lime wedge. The storm cloud of dark rum on top gives the drink its name — keep the pour slow and low.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- PIÑA COLADA -->
+  <article id="pina-colada" class="recipe rum">
+    <div class="recipe-header">
+      <h2>Piña Colada<em>Puerto Rican · Creamy · Tropical</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">5 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>White rum</span></li>
+          <li><span class="amount">3 oz</span><span>Pineapple juice</span></li>
+          <li><span class="amount">1 oz</span><span>Cream of coconut (Coco López)</span></li>
+          <li><span class="amount">1 oz</span><span>Coconut cream or heavy cream</span></li>
+          <li><span class="amount">1 cup</span><span>Crushed ice</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Add rum, pineapple juice, cream of coconut, and cream to a blender.</li>
+          <li>Add a cup of crushed ice and blend on high for 15–20 seconds until thick and slushy.</li>
+          <li>If too thin, add more ice and pulse; if too thick, add a splash of pineapple juice.</li>
+          <li>Pour into a hurricane or poco grande glass.</li>
+          <li>Garnish with a pineapple wedge and a maraschino cherry.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Pineapple wedge and a cherry on a pick. Cream of coconut (Coco López) is sweetened — don't confuse it with unsweetened coconut cream or you'll need extra simple syrup.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CLASSICS
+       ═══════════════════════════════════════════════════════════ -->
+  <section class="category-header">
+    <div class="ornament">❦ &nbsp; ❦ &nbsp; ❦</div>
+    <h2>Classics</h2>
+    <p>Whiskey · Tequila · Gin · Vodka</p>
+  </section>
+
+  <!-- OLD FASHIONED -->
+  <article id="old-fashioned" class="recipe whiskey">
+    <div class="recipe-header">
+      <h2>Old Fashioned<em>Classic · Whiskey</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">3 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>Bourbon or rye whiskey</span></li>
+          <li><span class="amount">1</span><span>Sugar cube (or 1 tsp simple syrup)</span></li>
+          <li><span class="amount">2–3 dashes</span><span>Angostura bitters</span></li>
+          <li><span class="amount">1 splash</span><span>Water or club soda</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Place the sugar cube in an old fashioned (rocks) glass. Saturate with bitters and a small splash of water.</li>
+          <li>Muddle until the sugar is dissolved and a syrupy slurry forms at the bottom.</li>
+          <li>Add a large ice cube (or a few regular cubes) and pour the whiskey over the top.</li>
+          <li>Stir gently for 15–20 seconds to chill and slightly dilute.</li>
+          <li>Express an orange peel over the glass by twisting it oil-side down, then drop it in.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Large orange peel — and a Luxardo or maraschino cherry if you like it sweeter.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MARGARITA -->
+  <article id="margarita" class="recipe tequila">
+    <div class="recipe-header">
+      <h2>Margarita<em>Tequila · Bright · Tart</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">5 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>Blanco tequila</span></li>
+          <li><span class="amount">1 oz</span><span>Fresh lime juice</span></li>
+          <li><span class="amount">1 oz</span><span>Triple sec or Cointreau</span></li>
+          <li><span class="amount">½ oz</span><span>Simple syrup (optional, to taste)</span></li>
+          <li><span class="amount">—</span><span>Kosher salt, for the rim</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Rub a lime wedge around the rim of a rocks glass and dip the rim in kosher salt. Fill with fresh ice and set aside.</li>
+          <li>Fill a cocktail shaker with ice. Add tequila, lime juice, triple sec, and simple syrup if using.</li>
+          <li>Shake hard for 12–15 seconds until well chilled.</li>
+          <li>Strain into the prepared glass over fresh ice.</li>
+          <li>Garnish with a lime wheel or wedge.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Lime wheel on the rim. For a spicy version, muddle a jalapeño slice into the shaker before adding ice.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- NEGRONI -->
+  <article id="negroni" class="recipe gin">
+    <div class="recipe-header">
+      <h2>Negroni<em>Italian · Bitter · Stirred</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">3 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">1 oz</span><span>Gin</span></li>
+          <li><span class="amount">1 oz</span><span>Campari</span></li>
+          <li><span class="amount">1 oz</span><span>Sweet vermouth</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Fill a mixing glass with ice. Add gin, Campari, and sweet vermouth.</li>
+          <li>Stir (do not shake) for 20–30 seconds until thoroughly chilled.</li>
+          <li>Strain into a rocks glass over one large ice cube.</li>
+          <li>Express an orange peel over the top by twisting it oil-side down, then drop it in.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Orange peel. Equal parts is the rule — shift the gin up if you prefer less bitter, down if you want more.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- MOSCOW MULE -->
+  <article id="moscow-mule" class="recipe vodka">
+    <div class="recipe-header">
+      <h2>Moscow Mule<em>Vodka · Ginger · Refreshing</em></h2>
+      <div class="badges">
+        <span class="badge">Serves 1</span>
+        <span class="badge">3 min</span>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <div class="section-title">Ingredients</div>
+        <ul>
+          <li><span class="amount">2 oz</span><span>Vodka</span></li>
+          <li><span class="amount">½ oz</span><span>Fresh lime juice</span></li>
+          <li><span class="amount">4–6 oz</span><span>Ginger beer (spicy, not ginger ale)</span></li>
+          <li><span class="amount">—</span><span>Fresh mint sprig (optional)</span></li>
+        </ul>
+      </div>
+
+      <div class="method">
+        <div class="section-title">Method</div>
+        <ol>
+          <li>Fill a copper mug (or highball glass) with crushed or cubed ice.</li>
+          <li>Pour in the vodka and fresh lime juice.</li>
+          <li>Top with ginger beer and stir gently once to combine.</li>
+          <li>Garnish with a lime wedge, and slap a mint sprig between your palms before dropping it in.</li>
+        </ol>
+
+        <div class="garnish-note">
+          <strong>Garnish</strong>
+          Lime wedge and mint. A copper mug keeps it dramatically colder — worth the drawer space.
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    From the <a href="../">recipe archive</a> &nbsp;·&nbsp; Stir, shake, sip
+  </footer>
+
+</div>
+</body>
+</html>
