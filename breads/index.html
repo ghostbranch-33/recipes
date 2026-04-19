@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breads</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-white: #fefaf4;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --sage: #6b8c6e;
+    --sage-light: #a8c5ab;
+    --dusty-rose: #c97d7d;
+    --brown: #5a3e28;
+    --ink: #2c2011;
+    --border: #e2cfa8;
+    --card-bg: rgba(255,255,255,0.65);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(200,146,42,0.09) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
+    font-family: 'Lato', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .icon-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.2rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+  }
+
+  header h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-top: 0.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    color: #a07850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+  }
+
+  /* INTRO NOTE */
+  .intro-note {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sage);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.92rem;
+    color: #5a4a35;
+    line-height: 1.65;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .section-header .line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* RECIPE CARDS */
+  .recipe-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .recipe-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    backdrop-filter: blur(4px);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(90, 62, 40, 0.12);
+    border-color: var(--gold);
+  }
+
+  .recipe-card-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .recipe-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--brown);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .recipe-card-subtitle {
+    font-size: 0.85rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  .recipe-card-description {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #5a4a35;
+    margin-bottom: 1.2rem;
+  }
+
+  .recipe-card-meta {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta-badge {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.7rem;
+    font-size: 0.75rem;
+    color: #a07850;
+    font-weight: 600;
+  }
+
+  .cta-text {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--sage);
+    font-weight: 700;
+    margin-top: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* BACK LINK */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding: 0.6rem 1rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--sage);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .back-link:hover {
+    background: var(--sage);
+    color: var(--cream);
+    border-color: var(--sage);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: #b89a6a;
+    font-style: italic;
+  }
+
+  footer a {
+    color: var(--sage);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 620px) {
+    header h1 { font-size: 2rem; }
+    .recipe-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a href="../index.html" class="back-link">← Back to All Recipes</a>
+
+  <header>
+    <div class="icon-row">🍞 🥖 🌾 ✨</div>
+    <h1>Breads<em>Fresh baked & homemade</em></h1>
+    <p class="subtitle">Warm · Comforting · Homemade</p>
+  </header>
+
+  <div class="intro-note">
+    Homemade bread recipes from quick keto options to classic banana nut bread. Whether you need a 90-second solution or a leisurely baking project, these recipes deliver fresh, delicious results.
+  </div>
+
+  <!-- RECIPE CARDS -->
+  <div class="section">
+    <div class="section-header">
+      <h2>The Recipes</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="90-second-keto-bread-with-almond.md" class="recipe-card">
+        <div class="recipe-card-icon">⚡</div>
+        <h3>90 Second Keto Bread with Almond Flour</h3>
+        <div class="recipe-card-subtitle">Quick & Low Carb</div>
+        <div class="recipe-card-description">
+          The game changer you've been looking for in your low carb/keto diet. Ready in minutes using the microwave. Perfect for toast or sandwiches.
+        </div>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">2 min prep</span>
+          <span class="meta-badge">Keto</span>
+          <span class="meta-badge">2 slices</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="banana-nut-bread.md" class="recipe-card">
+        <div class="recipe-card-icon">🍌</div>
+        <h3>Moist & Delicious Banana Nut Bread</h3>
+        <div class="recipe-card-subtitle">Award-Winning</div>
+        <div class="recipe-card-description">
+          A 33-year family favorite that won first place at the California State Fair. Simply delicious, moist, and perfect for breakfast or snacking.
+        </div>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">1 hr 20 min prep</span>
+          <span class="meta-badge">45-60 min bake</span>
+          <span class="meta-badge">18 muffins</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="herb-batter-bread.md" class="recipe-card">
+        <div class="recipe-card-icon">🌿</div>
+        <h3>Herb Batter Bread</h3>
+        <div class="recipe-card-subtitle">Savory & Aromatic</div>
+        <div class="recipe-card-description">
+          Easy no-knead batter bread infused with herbs. Perfect alongside soups, stews, or as a savory addition to any meal.
+        </div>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">No-knead</span>
+          <span class="meta-badge">Savory</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="perfect-paleo-banana-bread.md" class="recipe-card">
+        <div class="recipe-card-icon">🥥</div>
+        <h3>Perfect Paleo Banana Bread</h3>
+        <div class="recipe-card-subtitle">Grain-Free & Healthy</div>
+        <div class="recipe-card-description">
+          Delicious paleo-friendly banana bread made with almond flour. Grain-free, naturally sweetened, and perfect for those following a paleo lifestyle.
+        </div>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">Paleo</span>
+          <span class="meta-badge">Grain-free</span>
+          <span class="meta-badge">Healthy</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    Family Recipes Collection &nbsp;·&nbsp; Made with love in Frederick, MD<br>
+    <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinner Recipes Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --warm-white: #fefaf4;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --sage: #6b8c6e;
+    --sage-light: #a8c5ab;
+    --dusty-rose: #c97d7d;
+    --brown: #5a3e28;
+    --ink: #2c2011;
+    --border: #e2cfa8;
+    --card-bg: rgba(255,255,255,0.65);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(200,146,42,0.09) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
+    font-family: 'Lato', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page { max-width: 1200px; margin: 0 auto; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 2.5rem 2rem 2rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .icon-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.2rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.15;
+    margin-bottom: 0.3rem;
+  }
+
+  header h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-top: 0.2rem;
+  }
+
+  .subtitle {
+    font-size: 0.88rem;
+    color: #a07850;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+  }
+
+  /* INTRO NOTE */
+  .intro-note {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--sage);
+    border-radius: 8px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 0.92rem;
+    color: #5a4a35;
+    line-height: 1.65;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .section-header .line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* RECIPE CARDS */
+  .recipe-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .recipe-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .recipe-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(90, 62, 40, 0.12);
+    border-color: var(--gold);
+  }
+
+  .recipe-card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    text-align: center;
+  }
+
+  .recipe-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--brown);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .recipe-card-meta {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+
+  .meta-badge {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    color: #a07850;
+    font-weight: 600;
+  }
+
+  .cta-text {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--sage);
+    font-weight: 700;
+    margin-top: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* BACK LINK */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    padding: 0.6rem 1rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--sage);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+  }
+
+  .back-link:hover {
+    background: var(--sage);
+    color: var(--cream);
+    border-color: var(--sage);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    color: #b89a6a;
+    font-style: italic;
+  }
+
+  footer a {
+    color: var(--sage);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 620px) {
+    header h1 { font-size: 2rem; }
+    .recipe-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <a href="../index.html" class="back-link">← Back to All Recipes</a>
+
+  <header>
+    <div class="icon-row">🍽️ 🥘 🍖 ✨</div>
+    <h1>Dinner Recipes<em>Hearty meals for every night</em></h1>
+    <p class="subtitle">36 Delicious Recipes · From Quick Weeknights to Special Occasions</p>
+  </header>
+
+  <div class="intro-note">
+    A complete collection of dinner recipes ranging from comfort food classics to international favorites. Whether you're meal prepping for the week, hosting a dinner party, or just need a quick weeknight meal, you'll find something delicious here.
+  </div>
+
+  <!-- CHICKEN RECIPES -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Chicken Dishes</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="kotley-cutlets.md" class="recipe-card">
+        <div class="recipe-card-icon">🍗</div>
+        <h3>Kotley (Cutlets)</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">30 min cook</span>
+          <span class="meta-badge">Gluten-free</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="white-chicken-chili-corn-chowder.md" class="recipe-card">
+        <div class="recipe-card-icon">🌽</div>
+        <h3>White Chicken Chili Corn Chowder</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">30 min cook</span>
+          <span class="meta-badge">6 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="crispy-baked-chicken-thighs.md" class="recipe-card">
+        <div class="recipe-card-icon">🍗</div>
+        <h3>Crispy Baked Chicken Thighs</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">5 min prep</span>
+          <span class="meta-badge">35 min cook</span>
+          <span class="meta-badge">Easy</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="thai-green-coconut-curry-chicken.md" class="recipe-card">
+        <div class="recipe-card-icon">🥥</div>
+        <h3>Thai Green Coconut Curry Chicken</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">20 min cook</span>
+          <span class="meta-badge">Thai</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="chicken-piccata.md" class="recipe-card">
+        <div class="recipe-card-icon">🍋</div>
+        <h3>Chicken Piccata</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">30 min cook</span>
+          <span class="meta-badge">Italian</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="chicken-parmesan.md" class="recipe-card">
+        <div class="recipe-card-icon">🧀</div>
+        <h3>Chicken Parmesan</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">35 min cook</span>
+          <span class="meta-badge">Keto-friendly</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="slow-cooker-chicken-tortilla-soup.md" class="recipe-card">
+        <div class="recipe-card-icon">🥣</div>
+        <h3>Slow Cooker Chicken Tortilla Soup</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">6-10 hours</span>
+          <span class="meta-badge">Freezer meal</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="slow-cooker-chicken-sausage-stew.md" class="recipe-card">
+        <div class="recipe-card-icon">🍲</div>
+        <h3>Slow Cooker Chicken & Sausage Stew</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">6-10 hours</span>
+          <span class="meta-badge">Freezer meal</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="green-chicken-enchiladas.md" class="recipe-card">
+        <div class="recipe-card-icon">🌮</div>
+        <h3>Green Chicken Enchiladas</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">25 min cook</span>
+          <span class="meta-badge">6 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="unbelievable-chicken.md" class="recipe-card">
+        <div class="recipe-card-icon">✨</div>
+        <h3>Unbelievable Chicken</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">Marinate overnight</span>
+          <span class="meta-badge">Grilled</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="spicy-yogurt-chicken.md" class="recipe-card">
+        <div class="recipe-card-icon">🌶️</div>
+        <h3>Spicy Yogurt Chicken</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">Marinate 4+ hrs</span>
+          <span class="meta-badge">Skewers</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="honey-lime-sriracha-chicken-skewers.md" class="recipe-card">
+        <div class="recipe-card-icon">🍯</div>
+        <h3>Honey, Lime & Sriracha Chicken Skewers</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">6 min prep</span>
+          <span class="meta-badge">30 min cook</span>
+          <span class="meta-badge">Sweet & spicy</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- BEEF RECIPES -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Beef Dishes</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="tex-mex-beefy-enchiladas.md" class="recipe-card">
+        <div class="recipe-card-icon">🌮</div>
+        <h3>TEX-MEX Beefy Enchiladas</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">20 min cook</span>
+          <span class="meta-badge">6-8 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="beef-stroganoff.md" class="recipe-card">
+        <div class="recipe-card-icon">🍄</div>
+        <h3>Beef Stroganoff</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">30 min cook</span>
+          <span class="meta-badge">Classic</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="debdoozies-blue-ribbon-chili.md" class="recipe-card">
+        <div class="recipe-card-icon">🌶️</div>
+        <h3>Debdoozie's Blue Ribbon Chili</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">1 hour cook</span>
+          <span class="meta-badge">8 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="old-fashioned-low-carb-meatloaf.md" class="recipe-card">
+        <div class="recipe-card-icon">🍖</div>
+        <h3>Old-Fashioned Low-Carb Meatloaf</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">1 hour cook</span>
+          <span class="meta-badge">Low-carb</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="lime-marinated-flank-steak.md" class="recipe-card">
+        <div class="recipe-card-icon">🥗</div>
+        <h3>Lime-Marinated Flank Steak with Herb Salad</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">10 min cook</span>
+          <span class="meta-badge">Grilled</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="grilled-flank-steak-cilantro-lime.md" class="recipe-card">
+        <div class="recipe-card-icon">🥩</div>
+        <h3>Grilled Flank Steak with Cilantro Lime Marinade</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">5 min prep</span>
+          <span class="meta-badge">Marinate 3-4 hrs</span>
+          <span class="meta-badge">5 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="baked-beef-stew.md" class="recipe-card">
+        <div class="recipe-card-icon">🥘</div>
+        <h3>Baked Beef Stew</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">1.75-2 hrs cook</span>
+          <span class="meta-badge">Easy</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="corned-beef-and-cabbage.md" class="recipe-card">
+        <div class="recipe-card-icon">🍀</div>
+        <h3>Corned Beef and Cabbage</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">20 min prep</span>
+          <span class="meta-badge">3 hours cook</span>
+          <span class="meta-badge">St. Patrick's Day</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- PORK RECIPES -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Pork Dishes</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="hubbys-carnitas.md" class="recipe-card">
+        <div class="recipe-card-icon">🌮</div>
+        <h3>Hubby's Carnitas</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">3-3.5 hrs cook</span>
+          <span class="meta-badge">Gluten-free</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="keto-dry-rub-ribs.md" class="recipe-card">
+        <div class="recipe-card-icon">🍖</div>
+        <h3>Keto Dry Rub Ribs</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">1.5 hours cook</span>
+          <span class="meta-badge">Keto</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="pork-belly-burnt-ends.md" class="recipe-card">
+        <div class="recipe-card-icon">🔥</div>
+        <h3>Pork Belly Burnt Ends</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">5 min prep</span>
+          <span class="meta-badge">3 hours cook</span>
+          <span class="meta-badge">Smoked</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="sausage-bacon-broccoli-alfredo-bowl.md" class="recipe-card">
+        <div class="recipe-card-icon">🥦</div>
+        <h3>Sausage, Bacon & Broccoli Alfredo Bowl</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">6 servings</span>
+          <span class="meta-badge">Keto-friendly</span>
+          <span class="meta-badge">Creamy</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- LAMB RECIPES -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Lamb Dishes</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="lamb-loin-chops-red-wine-pan-sauce.md" class="recipe-card">
+        <div class="recipe-card-icon">🍷</div>
+        <h3>Lamb Loin Chops with Red Wine Pan Sauce</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min total</span>
+          <span class="meta-badge">4 servings</span>
+          <span class="meta-badge">Quick</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="seco-de-cordero.md" class="recipe-card">
+        <div class="recipe-card-icon">🌿</div>
+        <h3>Seco de Cordero</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">6 servings</span>
+          <span class="meta-badge">Peruvian</span>
+          <span class="meta-badge">Braised</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="lamb-chops-balsamic-reduction.md" class="recipe-card">
+        <div class="recipe-card-icon">🍇</div>
+        <h3>Lamb Chops with Balsamic Reduction</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">20 min cook</span>
+          <span class="meta-badge">4 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- PASTA & ITALIAN -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Pasta & Italian</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="spicy-italian-sausage-pasta.md" class="recipe-card">
+        <div class="recipe-card-icon">🌶️</div>
+        <h3>Spicy Italian Sausage Pasta</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">5 min prep</span>
+          <span class="meta-badge">20 min cook</span>
+          <span class="meta-badge">4 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="lasagna-soup.md" class="recipe-card">
+        <div class="recipe-card-icon">🍝</div>
+        <h3>Lasagna Soup</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">35 min cook</span>
+          <span class="meta-badge">6 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="eggplant-parmesan.md" class="recipe-card">
+        <div class="recipe-card-icon">🍆</div>
+        <h3>Eggplant Parmesan</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">25 min prep</span>
+          <span class="meta-badge">35 min cook</span>
+          <span class="meta-badge">Vegetarian</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="pasta-and-beans.md" class="recipe-card">
+        <div class="recipe-card-icon">🫘</div>
+        <h3>Pasta and Beans</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">2 hours cook</span>
+          <span class="meta-badge">Italian classic</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- VEGETARIAN & LIGHTER OPTIONS -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Vegetarian & Lighter Options</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="chickpea-curry.md" class="recipe-card">
+        <div class="recipe-card-icon">🌶️</div>
+        <h3>Chickpea Curry</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">30 min cook</span>
+          <span class="meta-badge">Vegetarian</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="bean-and-cheese-burritos.md" class="recipe-card">
+        <div class="recipe-card-icon">🌯</div>
+        <h3>Bean and Cheese Burritos</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">10 min cook</span>
+          <span class="meta-badge">20 burritos</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SOUPS & STEWS -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Soups & Chowders</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="classic-slow-cooker-corn-chowder.md" class="recipe-card">
+        <div class="recipe-card-icon">🌽</div>
+        <h3>Classic Slow Cooker Corn Chowder</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">15 min prep</span>
+          <span class="meta-badge">4 hours cook</span>
+          <span class="meta-badge">8 servings</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- SPECIAL OCCASIONS -->
+  <div class="section">
+    <div class="section-header">
+      <h2>Special Occasions</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="recipe-cards">
+
+      <a href="keto-seared-duck-breast-with-orange-sauce.md" class="recipe-card">
+        <div class="recipe-card-icon">🦆</div>
+        <h3>Keto Seared Duck Breast with Orange Sauce</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">20 min cook</span>
+          <span class="meta-badge">French-inspired</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+      <a href="easy-italian-sliders.md" class="recipe-card">
+        <div class="recipe-card-icon">🥪</div>
+        <h3>Easy Italian Sliders</h3>
+        <div class="recipe-card-meta">
+          <span class="meta-badge">10 min prep</span>
+          <span class="meta-badge">15 min cook</span>
+          <span class="meta-badge">Party food</span>
+        </div>
+        <div class="cta-text">View Recipe →</div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    Family Recipes Collection &nbsp;·&nbsp; Made with love in Frederick, MD<br>
+    <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>
