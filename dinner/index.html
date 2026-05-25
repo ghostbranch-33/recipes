@@ -1,239 +1,28 @@
+---
+title: Dinner Recipes Collection
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dinner Recipes Collection</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+{%- include head.html title=page.title extra_css="/assets/category-index.css" %}
 <style>
-  :root {
-    --cream: #fdf6ec;
-    --warm-white: #fefaf4;
-    --gold: #c8922a;
-    --gold-light: #e8b84b;
-    --sage: #6b8c6e;
-    --sage-light: #a8c5ab;
-    --dusty-rose: #c97d7d;
-    --brown: #5a3e28;
-    --ink: #2c2011;
-    --border: #e2cfa8;
-    --card-bg: rgba(255,255,255,0.65);
-  }
+  /* Per-page overrides only - the defaults live in /assets/category-index.css */
+  .page { max-width: 1200px; }
+  .intro-note { border-left-color: var(--sage); }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background-color: var(--cream);
-    background-image:
-      radial-gradient(ellipse at 15% 0%, rgba(200,146,42,0.09) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
-    font-family: 'Lato', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 2rem 1rem 4rem;
-  }
-
-  .page { max-width: 1200px; margin: 0 auto; }
-
-  /* HEADER */
-  header {
-    text-align: center;
-    padding: 2.5rem 2rem 2rem;
-    border-bottom: 2px solid var(--border);
-    margin-bottom: 2.5rem;
-  }
-
-  .icon-row {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    font-size: 1.4rem;
-    letter-spacing: 0.2rem;
-  }
-
-  header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.6rem;
-    font-weight: 700;
-    color: var(--brown);
-    line-height: 1.15;
-    margin-bottom: 0.3rem;
-  }
-
-  header h1 em {
-    display: block;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.3rem;
-    color: var(--gold);
-    margin-top: 0.2rem;
-  }
-
-  .subtitle {
-    font-size: 0.88rem;
-    color: #a07850;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 0.6rem;
-  }
-
-  /* INTRO NOTE */
-  .intro-note {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--sage);
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    margin-bottom: 2.5rem;
-    font-size: 0.92rem;
-    color: #5a4a35;
-    line-height: 1.65;
-  }
-
-  /* SECTION */
-  .section {
-    margin-bottom: 2.5rem;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .section-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    color: var(--brown);
-    white-space: nowrap;
-  }
-
-  .section-header .line {
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(to right, var(--border), transparent);
-  }
-
-  /* RECIPE CARDS */
-  .recipe-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .recipe-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    backdrop-filter: blur(4px);
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    transition: all 0.3s ease;
-    cursor: pointer;
-  }
-
-  .recipe-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(90, 62, 40, 0.12);
-    border-color: var(--gold);
-  }
-
-  .recipe-card-icon {
-    font-size: 2.5rem;
-    margin-bottom: 0.8rem;
-    text-align: center;
-  }
-
-  .recipe-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    color: var(--brown);
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    text-align: center;
-    line-height: 1.3;
-  }
-
+  /* Compact recipe cards (no subtitle/description on this page) */
+  .recipe-card { padding: 1.5rem; }
+  .recipe-card-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .recipe-card h3 { font-size: 1.25rem; line-height: 1.3; }
   .recipe-card-meta {
-    display: flex;
-    justify-content: center;
     gap: 0.6rem;
-    flex-wrap: wrap;
     margin-top: 0.8rem;
+    padding-top: 0;
+    border-top: 0;
   }
-
-  .meta-badge {
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.25rem 0.6rem;
-    font-size: 0.72rem;
-    color: #a07850;
-    font-weight: 600;
-  }
-
-  .cta-text {
-    text-align: center;
-    font-size: 0.82rem;
-    color: var(--sage);
-    font-weight: 700;
-    margin-top: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  /* BACK LINK */
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-    padding: 0.6rem 1rem;
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--sage);
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-  }
-
-  .back-link:hover {
-    background: var(--sage);
-    color: var(--cream);
-    border-color: var(--sage);
-  }
-
-  footer {
-    text-align: center;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.78rem;
-    color: #b89a6a;
-    font-style: italic;
-  }
-
-  footer a {
-    color: var(--sage);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 620px) {
-    header h1 { font-size: 2rem; }
-    .recipe-cards { grid-template-columns: 1fr; }
-  }
+  .meta-badge { padding: 0.25rem 0.6rem; font-size: 0.72rem; }
+  .cta-text { font-size: 0.82rem; margin-top: 0.8rem; }
 </style>
 </head>
 <body>
@@ -260,7 +49,7 @@
 
     <div class="recipe-cards">
 
-      <a href="bacon-wrapped-chicken-thighs.md" class="recipe-card">
+      <a href="bacon-wrapped-chicken-thighs.html" class="recipe-card">
         <div class="recipe-card-icon">🥓</div>
         <h3>Bacon-Wrapped Chicken Thighs with Zucchini Noodles</h3>
         <div class="recipe-card-meta">
@@ -270,7 +59,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="butter-chicken-murgh-makhani.md" class="recipe-card">
+      <a href="butter-chicken-murgh-makhani.html" class="recipe-card">
         <div class="recipe-card-icon">🍛</div>
         <h3>Butter Chicken/Murgh Makhani</h3>
         <div class="recipe-card-meta">
@@ -280,7 +69,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chicken-and-chorizo-skillet.md" class="recipe-card">
+      <a href="chicken-and-chorizo-skillet.html" class="recipe-card">
         <div class="recipe-card-icon">🍳</div>
         <h3>Chicken and Chorizo Skillet</h3>
         <div class="recipe-card-meta">
@@ -290,7 +79,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chicken-and-gravy-crockpot.md" class="recipe-card">
+      <a href="chicken-and-gravy-crockpot.html" class="recipe-card">
         <div class="recipe-card-icon">🥘</div>
         <h3>Chicken and Gravy in Crock Pot</h3>
         <div class="recipe-card-meta">
@@ -300,7 +89,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chicken-bacon-ranch-casserole.md" class="recipe-card">
+      <a href="chicken-bacon-ranch-casserole.html" class="recipe-card">
         <div class="recipe-card-icon">🥘</div>
         <h3>Chicken Bacon Ranch Casserole</h3>
         <div class="recipe-card-meta">
@@ -310,7 +99,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chicken-parmesan.md" class="recipe-card">
+      <a href="chicken-parmesan.html" class="recipe-card">
         <div class="recipe-card-icon">🧀</div>
         <h3>Chicken Parmesan</h3>
         <div class="recipe-card-meta">
@@ -320,7 +109,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chicken-piccata.md" class="recipe-card">
+      <a href="chicken-piccata.html" class="recipe-card">
         <div class="recipe-card-icon">🍋</div>
         <h3>Chicken Piccata</h3>
         <div class="recipe-card-meta">
@@ -330,7 +119,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chicken-shawarma.md" class="recipe-card">
+      <a href="chicken-shawarma.html" class="recipe-card">
         <div class="recipe-card-icon">🌯</div>
         <h3>Chicken Shawarma</h3>
         <div class="recipe-card-meta">
@@ -340,7 +129,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chicken-tortilla-soup.md" class="recipe-card">
+      <a href="chicken-tortilla-soup.html" class="recipe-card">
         <div class="recipe-card-icon">🥣</div>
         <h3>Chicken Tortilla Soup</h3>
         <div class="recipe-card-meta">
@@ -350,7 +139,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="crispy-baked-chicken-thighs.md" class="recipe-card">
+      <a href="crispy-baked-chicken-thighs.html" class="recipe-card">
         <div class="recipe-card-icon">🍗</div>
         <h3>Crispy Baked Chicken Thighs</h3>
         <div class="recipe-card-meta">
@@ -360,7 +149,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="crockpot-butter-chicken.md" class="recipe-card">
+      <a href="crockpot-butter-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">🍛</div>
         <h3>Crockpot Butter Chicken</h3>
         <div class="recipe-card-meta">
@@ -370,7 +159,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="easy-chicken-enchiladas.md" class="recipe-card">
+      <a href="easy-chicken-enchiladas.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>Easy Chicken Enchiladas</h3>
         <div class="recipe-card-meta">
@@ -380,7 +169,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="great-chicken-marinade.md" class="recipe-card">
+      <a href="great-chicken-marinade.html" class="recipe-card">
         <div class="recipe-card-icon">🍗</div>
         <h3>A Great Chicken Marinade</h3>
         <div class="recipe-card-meta">
@@ -390,7 +179,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="green-chicken-enchiladas.md" class="recipe-card">
+      <a href="green-chicken-enchiladas.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>Green Chicken Enchiladas</h3>
         <div class="recipe-card-meta">
@@ -400,7 +189,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="hawaiian-chicken-kabobs.md" class="recipe-card">
+      <a href="hawaiian-chicken-kabobs.html" class="recipe-card">
         <div class="recipe-card-icon">🍍</div>
         <h3>Hawaiian Chicken Kabobs</h3>
         <div class="recipe-card-meta">
@@ -410,7 +199,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="honey-lime-sriracha-chicken-skewers.md" class="recipe-card">
+      <a href="honey-lime-sriracha-chicken-skewers.html" class="recipe-card">
         <div class="recipe-card-icon">🍯</div>
         <h3>Honey, Lime & Sriracha Chicken Skewers</h3>
         <div class="recipe-card-meta">
@@ -420,7 +209,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="kotley-cutlets.md" class="recipe-card">
+      <a href="kotley-cutlets.html" class="recipe-card">
         <div class="recipe-card-icon">🍗</div>
         <h3>Kotley (Cutlets)</h3>
         <div class="recipe-card-meta">
@@ -430,7 +219,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="marry-me-chicken.md" class="recipe-card">
+      <a href="marry-me-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">💍</div>
         <h3>Marry Me Chicken</h3>
         <div class="recipe-card-meta">
@@ -440,7 +229,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="nonnas-italian-chicken-cutlets.md" class="recipe-card">
+      <a href="nonnas-italian-chicken-cutlets.html" class="recipe-card">
         <div class="recipe-card-icon">🍗</div>
         <h3>Nonna's Italian Chicken Cutlets</h3>
         <div class="recipe-card-meta">
@@ -450,7 +239,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="peruvian-chicken.md" class="recipe-card">
+      <a href="peruvian-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Peruvian Chicken</h3>
         <div class="recipe-card-meta">
@@ -460,7 +249,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="rosemary-chicken-noodle-soup.md" class="recipe-card">
+      <a href="rosemary-chicken-noodle-soup.html" class="recipe-card">
         <div class="recipe-card-icon">🌿</div>
         <h3>Rosemary Chicken Noodle Soup</h3>
         <div class="recipe-card-meta">
@@ -470,7 +259,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="salsa-verde-braised-chicken.md" class="recipe-card">
+      <a href="salsa-verde-braised-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Salsa Verde Braised Chicken</h3>
         <div class="recipe-card-meta">
@@ -480,7 +269,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="slow-cooker-chicken-sausage-stew.md" class="recipe-card">
+      <a href="slow-cooker-chicken-sausage-stew.html" class="recipe-card">
         <div class="recipe-card-icon">🍲</div>
         <h3>Slow Cooker Chicken & Sausage Stew</h3>
         <div class="recipe-card-meta">
@@ -490,7 +279,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="slow-cooker-chicken-tortilla-soup.md" class="recipe-card">
+      <a href="slow-cooker-chicken-tortilla-soup.html" class="recipe-card">
         <div class="recipe-card-icon">🥣</div>
         <h3>Slow Cooker Chicken Tortilla Soup</h3>
         <div class="recipe-card-meta">
@@ -500,7 +289,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="spicy-yogurt-chicken.md" class="recipe-card">
+      <a href="spicy-yogurt-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Spicy Yogurt Chicken</h3>
         <div class="recipe-card-meta">
@@ -510,7 +299,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="tandoori-chicken.md" class="recipe-card">
+      <a href="tandoori-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">🍗</div>
         <h3>Tandoori Chicken</h3>
         <div class="recipe-card-meta">
@@ -520,7 +309,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="thai-green-coconut-curry-chicken.md" class="recipe-card">
+      <a href="thai-green-coconut-curry-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">🥥</div>
         <h3>Thai Green Coconut Curry Chicken</h3>
         <div class="recipe-card-meta">
@@ -530,7 +319,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="the-best-chicken-marinade.md" class="recipe-card">
+      <a href="the-best-chicken-marinade.html" class="recipe-card">
         <div class="recipe-card-icon">✨</div>
         <h3>The BEST Chicken Marinade</h3>
         <div class="recipe-card-meta">
@@ -540,7 +329,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="unbelievable-chicken.md" class="recipe-card">
+      <a href="unbelievable-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">⭐</div>
         <h3>Unbelievable Chicken</h3>
         <div class="recipe-card-meta">
@@ -550,7 +339,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="white-chicken-chili-corn-chowder.md" class="recipe-card">
+      <a href="white-chicken-chili-corn-chowder.html" class="recipe-card">
         <div class="recipe-card-icon">🌽</div>
         <h3>White Chicken Chili Corn Chowder</h3>
         <div class="recipe-card-meta">
@@ -560,7 +349,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="zucchini-noodles-pesto-chicken.md" class="recipe-card">
+      <a href="zucchini-noodles-pesto-chicken.html" class="recipe-card">
         <div class="recipe-card-icon">🥒</div>
         <h3>Zucchini Noodles with Pesto & Chicken</h3>
         <div class="recipe-card-meta">
@@ -582,7 +371,7 @@
 
     <div class="recipe-cards">
 
-      <a href="baked-beef-stew.md" class="recipe-card">
+      <a href="baked-beef-stew.html" class="recipe-card">
         <div class="recipe-card-icon">🥘</div>
         <h3>Baked Beef Stew</h3>
         <div class="recipe-card-meta">
@@ -592,7 +381,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="beef-stroganoff.md" class="recipe-card">
+      <a href="beef-stroganoff.html" class="recipe-card">
         <div class="recipe-card-icon">🍄</div>
         <h3>Beef Stroganoff</h3>
         <div class="recipe-card-meta">
@@ -602,7 +391,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="birria-tacos.md" class="recipe-card">
+      <a href="birria-tacos.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>Birria Tacos</h3>
         <div class="recipe-card-meta">
@@ -612,7 +401,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="braised-beef-short-ribs-red-wine-sauce.md" class="recipe-card">
+      <a href="braised-beef-short-ribs-red-wine-sauce.html" class="recipe-card">
         <div class="recipe-card-icon">🍷</div>
         <h3>Braised Beef Short Ribs in Red Wine Sauce</h3>
         <div class="recipe-card-meta">
@@ -622,7 +411,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="classic-shepherds-pie.md" class="recipe-card">
+      <a href="classic-shepherds-pie.html" class="recipe-card">
         <div class="recipe-card-icon">🥧</div>
         <h3>BEST Classic Shepherd's Pie</h3>
         <div class="recipe-card-meta">
@@ -632,7 +421,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="corned-beef-and-cabbage.md" class="recipe-card">
+      <a href="corned-beef-and-cabbage.html" class="recipe-card">
         <div class="recipe-card-icon">🍀</div>
         <h3>Corned Beef and Cabbage</h3>
         <div class="recipe-card-meta">
@@ -642,7 +431,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="debdoozies-blue-ribbon-chili.md" class="recipe-card">
+      <a href="debdoozies-blue-ribbon-chili.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Debdoozie's Blue Ribbon Chili</h3>
         <div class="recipe-card-meta">
@@ -652,7 +441,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="flank-steak-fajitas.md" class="recipe-card">
+      <a href="flank-steak-fajitas.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>Flank Steak Fajitas</h3>
         <div class="recipe-card-meta">
@@ -662,7 +451,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="grilled-flank-steak-cilantro-lime.md" class="recipe-card">
+      <a href="grilled-flank-steak-cilantro-lime.html" class="recipe-card">
         <div class="recipe-card-icon">🥩</div>
         <h3>Grilled Flank Steak with Cilantro Lime Marinade</h3>
         <div class="recipe-card-meta">
@@ -672,7 +461,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="ground-beef-stuffed-bell-pepper.md" class="recipe-card">
+      <a href="ground-beef-stuffed-bell-pepper.html" class="recipe-card">
         <div class="recipe-card-icon">🫑</div>
         <h3>Ground Beef Stuffed Bell Pepper</h3>
         <div class="recipe-card-meta">
@@ -682,7 +471,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="ground-beef-taco-bowl.md" class="recipe-card">
+      <a href="ground-beef-taco-bowl.html" class="recipe-card">
         <div class="recipe-card-icon">🥗</div>
         <h3>Ground Beef Taco Bowl</h3>
         <div class="recipe-card-meta">
@@ -692,7 +481,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="lime-marinated-flank-steak.md" class="recipe-card">
+      <a href="lime-marinated-flank-steak.html" class="recipe-card">
         <div class="recipe-card-icon">🥗</div>
         <h3>Lime-Marinated Flank Steak with Herb Salad</h3>
         <div class="recipe-card-meta">
@@ -702,7 +491,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="old-fashioned-beef-stew.md" class="recipe-card">
+      <a href="old-fashioned-beef-stew.html" class="recipe-card">
         <div class="recipe-card-icon">🍲</div>
         <h3>Old-Fashioned Beef Stew</h3>
         <div class="recipe-card-meta">
@@ -712,7 +501,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="old-fashioned-low-carb-meatloaf.md" class="recipe-card">
+      <a href="old-fashioned-low-carb-meatloaf.html" class="recipe-card">
         <div class="recipe-card-icon">🍖</div>
         <h3>Old-Fashioned Low-Carb Meatloaf</h3>
         <div class="recipe-card-meta">
@@ -722,7 +511,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="sheet-pan-steak-fajitas.md" class="recipe-card">
+      <a href="sheet-pan-steak-fajitas.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>Sheet Pan Steak Fajitas</h3>
         <div class="recipe-card-meta">
@@ -732,7 +521,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="slow-cooker-beef-fajitas.md" class="recipe-card">
+      <a href="slow-cooker-beef-fajitas.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>Slow Cooker Beef Fajitas</h3>
         <div class="recipe-card-meta">
@@ -742,7 +531,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="stuffed-cabbage-rolls.md" class="recipe-card">
+      <a href="stuffed-cabbage-rolls.html" class="recipe-card">
         <div class="recipe-card-icon">🥬</div>
         <h3>Stuffed Cabbage Rolls</h3>
         <div class="recipe-card-meta">
@@ -752,7 +541,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="tex-mex-beefy-enchiladas.md" class="recipe-card">
+      <a href="tex-mex-beefy-enchiladas.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>My Go To TEX-MEX BEEFY ENCHILADAS</h3>
         <div class="recipe-card-meta">
@@ -762,7 +551,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="yum-nua-thai-beef-salad.md" class="recipe-card">
+      <a href="yum-nua-thai-beef-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥗</div>
         <h3>Yum Nua - Thai Beef Salad</h3>
         <div class="recipe-card-meta">
@@ -784,7 +573,7 @@
 
     <div class="recipe-cards">
 
-      <a href="creamy-mushroom-sauce-pork-chop.md" class="recipe-card">
+      <a href="creamy-mushroom-sauce-pork-chop.html" class="recipe-card">
         <div class="recipe-card-icon">🍄</div>
         <h3>Pork Chop with Creamy Mushroom Sauce</h3>
         <div class="recipe-card-meta">
@@ -794,7 +583,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="hubbys-carnitas.md" class="recipe-card">
+      <a href="hubbys-carnitas.html" class="recipe-card">
         <div class="recipe-card-icon">🌮</div>
         <h3>Hubby's Carnitas</h3>
         <div class="recipe-card-meta">
@@ -804,7 +593,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="keto-dry-rub-ribs.md" class="recipe-card">
+      <a href="keto-dry-rub-ribs.html" class="recipe-card">
         <div class="recipe-card-icon">🍖</div>
         <h3>Keto Dry Rub Ribs</h3>
         <div class="recipe-card-meta">
@@ -814,7 +603,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="pork-belly-burnt-ends.md" class="recipe-card">
+      <a href="pork-belly-burnt-ends.html" class="recipe-card">
         <div class="recipe-card-icon">🔥</div>
         <h3>Pork Belly Burnt Ends</h3>
         <div class="recipe-card-meta">
@@ -824,7 +613,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="ham-pot-pie.md" class="recipe-card">
+      <a href="ham-pot-pie.html" class="recipe-card">
         <div class="recipe-card-icon">🥧</div>
         <h3>Ham Pot Pie</h3>
         <div class="recipe-card-meta">
@@ -846,7 +635,7 @@
 
     <div class="recipe-cards">
 
-      <a href="lamb-loin-chops-red-wine-pan-sauce.md" class="recipe-card">
+      <a href="lamb-loin-chops-red-wine-pan-sauce.html" class="recipe-card">
         <div class="recipe-card-icon">🍷</div>
         <h3>Lamb Loin Chops with Red Wine Pan Sauce</h3>
         <div class="recipe-card-meta">
@@ -857,7 +646,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="seco-de-cordero.md" class="recipe-card">
+      <a href="seco-de-cordero.html" class="recipe-card">
         <div class="recipe-card-icon">🌿</div>
         <h3>Seco de Cordero</h3>
         <div class="recipe-card-meta">
@@ -868,7 +657,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="lamb-chops-balsamic-reduction.md" class="recipe-card">
+      <a href="lamb-chops-balsamic-reduction.html" class="recipe-card">
         <div class="recipe-card-icon">🍇</div>
         <h3>Lamb Chops with Balsamic Reduction</h3>
         <div class="recipe-card-meta">
@@ -891,7 +680,7 @@
 
     <div class="recipe-cards">
 
-      <a href="eggplant-parmesan.md" class="recipe-card">
+      <a href="eggplant-parmesan.html" class="recipe-card">
         <div class="recipe-card-icon">🍆</div>
         <h3>Eggplant Parmesan</h3>
         <div class="recipe-card-meta">
@@ -901,7 +690,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="lasagna-soup.md" class="recipe-card">
+      <a href="lasagna-soup.html" class="recipe-card">
         <div class="recipe-card-icon">🍝</div>
         <h3>Lasagna Soup</h3>
         <div class="recipe-card-meta">
@@ -911,7 +700,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="make-ahead-sausage-spaghetti-pie.md" class="recipe-card">
+      <a href="make-ahead-sausage-spaghetti-pie.html" class="recipe-card">
         <div class="recipe-card-icon">🥧</div>
         <h3>Make-Ahead Sausage Spaghetti Pie</h3>
         <div class="recipe-card-meta">
@@ -921,7 +710,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="pappardelle-pasta-rosemary-portobello-mushroom-sauce.md" class="recipe-card">
+      <a href="pappardelle-pasta-rosemary-portobello-mushroom-sauce.html" class="recipe-card">
         <div class="recipe-card-icon">🍄</div>
         <h3>Pappardelle Pasta with Rosemary Portobello Mushroom Sauce</h3>
         <div class="recipe-card-meta">
@@ -931,7 +720,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="pasta-and-beans.md" class="recipe-card">
+      <a href="pasta-and-beans.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Pasta and Beans Recipe</h3>
         <div class="recipe-card-meta">
@@ -941,7 +730,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="ryans-low-carb-eggplant-parmesan.md" class="recipe-card">
+      <a href="ryans-low-carb-eggplant-parmesan.html" class="recipe-card">
         <div class="recipe-card-icon">🍆</div>
         <h3>Ryan's Low Carb Eggplant Parmesan</h3>
         <div class="recipe-card-meta">
@@ -951,7 +740,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="sausage-bacon-broccoli-alfredo-bowl.md" class="recipe-card">
+      <a href="sausage-bacon-broccoli-alfredo-bowl.html" class="recipe-card">
         <div class="recipe-card-icon">🥦</div>
         <h3>Sausage, Bacon & Broccoli Alfredo Bowl</h3>
         <div class="recipe-card-meta">
@@ -961,7 +750,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="spicy-italian-sausage-pasta.md" class="recipe-card">
+      <a href="spicy-italian-sausage-pasta.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Spicy Italian Sausage Pasta</h3>
         <div class="recipe-card-meta">
@@ -971,7 +760,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="spinach-lasagna-roll-ups.md" class="recipe-card">
+      <a href="spinach-lasagna-roll-ups.html" class="recipe-card">
         <div class="recipe-card-icon">🌿</div>
         <h3>Spinach Lasagna Roll Ups</h3>
         <div class="recipe-card-meta">
@@ -981,7 +770,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="worlds-best-lasagna.md" class="recipe-card">
+      <a href="worlds-best-lasagna.html" class="recipe-card">
         <div class="recipe-card-icon">🍝</div>
         <h3>World's Best Lasagna</h3>
         <div class="recipe-card-meta">
@@ -991,7 +780,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="old-fashioned-macaroni.md" class="recipe-card">
+      <a href="old-fashioned-macaroni.html" class="recipe-card">
         <div class="recipe-card-icon">🍝</div>
         <h3>Old-Fashioned Macaroni</h3>
         <div class="recipe-card-meta">
@@ -1013,7 +802,7 @@
 
     <div class="recipe-cards">
 
-      <a href="mediterranean-turkey-skillet.md" class="recipe-card">
+      <a href="mediterranean-turkey-skillet.html" class="recipe-card">
         <div class="recipe-card-icon">🍅</div>
         <h3>Mediterranean Turkey Skillet</h3>
         <div class="recipe-card-meta">
@@ -1023,7 +812,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="turkey-chili.md" class="recipe-card">
+      <a href="turkey-chili.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Turkey Chili</h3>
         <div class="recipe-card-meta">
@@ -1033,7 +822,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="turkey-swedish-meatballs.md" class="recipe-card">
+      <a href="turkey-swedish-meatballs.html" class="recipe-card">
         <div class="recipe-card-icon">🥘</div>
         <h3>Turkey Swedish Meatballs</h3>
         <div class="recipe-card-meta">
@@ -1055,7 +844,7 @@
 
     <div class="recipe-cards">
 
-      <a href="baked-cod.md" class="recipe-card">
+      <a href="baked-cod.html" class="recipe-card">
         <div class="recipe-card-icon">🐟</div>
         <h3>Baked Cod</h3>
         <div class="recipe-card-meta">
@@ -1065,7 +854,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="citrus-poached-salmon-with-asparagus.md" class="recipe-card">
+      <a href="citrus-poached-salmon-with-asparagus.html" class="recipe-card">
         <div class="recipe-card-icon">🍋</div>
         <h3>Citrus Poached Salmon with Asparagus</h3>
         <div class="recipe-card-meta">
@@ -1075,7 +864,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="ginger-glazed-mahi-mahi.md" class="recipe-card">
+      <a href="ginger-glazed-mahi-mahi.html" class="recipe-card">
         <div class="recipe-card-icon">🐟</div>
         <h3>Ginger Glazed Mahi Mahi</h3>
         <div class="recipe-card-meta">
@@ -1085,7 +874,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="mediterranean-tuna-noodle-casserole.md" class="recipe-card">
+      <a href="mediterranean-tuna-noodle-casserole.html" class="recipe-card">
         <div class="recipe-card-icon">🍝</div>
         <h3>Mediterranean Tuna-Noodle Casserole</h3>
         <div class="recipe-card-meta">
@@ -1095,7 +884,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="spicy-jerk-shrimp.md" class="recipe-card">
+      <a href="spicy-jerk-shrimp.html" class="recipe-card">
         <div class="recipe-card-icon">🦐</div>
         <h3>Spicy Jerk Shrimp</h3>
         <div class="recipe-card-meta">
@@ -1105,7 +894,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="tuna-tetrazzini.md" class="recipe-card">
+      <a href="tuna-tetrazzini.html" class="recipe-card">
         <div class="recipe-card-icon">🍝</div>
         <h3>Tuna Tetrazzini</h3>
         <div class="recipe-card-meta">
@@ -1127,7 +916,7 @@
 
     <div class="recipe-cards">
 
-      <a href="bean-and-cheese-burritos.md" class="recipe-card">
+      <a href="bean-and-cheese-burritos.html" class="recipe-card">
         <div class="recipe-card-icon">🌯</div>
         <h3>Bean and Cheese Burritos</h3>
         <div class="recipe-card-meta">
@@ -1137,7 +926,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chickpea-curry.md" class="recipe-card">
+      <a href="chickpea-curry.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Chickpea Curry</h3>
         <div class="recipe-card-meta">
@@ -1147,7 +936,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="chorizo-stuffed-bell-peppers.md" class="recipe-card">
+      <a href="chorizo-stuffed-bell-peppers.html" class="recipe-card">
         <div class="recipe-card-icon">🫑</div>
         <h3>Chorizo-Stuffed Bell Peppers</h3>
         <div class="recipe-card-meta">
@@ -1157,7 +946,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="portobello-stuffed-sausage-spinach-mozzarella.md" class="recipe-card">
+      <a href="portobello-stuffed-sausage-spinach-mozzarella.html" class="recipe-card">
         <div class="recipe-card-icon">🍄</div>
         <h3>Portobello Stuffed with Sausage, Spinach and Smoked Mozzarella</h3>
         <div class="recipe-card-meta">
@@ -1167,7 +956,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="taco-spaghetti-squash-boats.md" class="recipe-card">
+      <a href="taco-spaghetti-squash-boats.html" class="recipe-card">
         <div class="recipe-card-icon">🎃</div>
         <h3>Taco Spaghetti Squash Boats</h3>
         <div class="recipe-card-meta">
@@ -1177,7 +966,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="tofu-chorizo.md" class="recipe-card">
+      <a href="tofu-chorizo.html" class="recipe-card">
         <div class="recipe-card-icon">🌱</div>
         <h3>Tofu Chorizo</h3>
         <div class="recipe-card-meta">
@@ -1199,7 +988,7 @@
 
     <div class="recipe-cards">
 
-      <a href="classic-slow-cooker-corn-chowder.md" class="recipe-card">
+      <a href="classic-slow-cooker-corn-chowder.html" class="recipe-card">
         <div class="recipe-card-icon">🌽</div>
         <h3>Classic Slow Cooker Corn Chowder</h3>
         <div class="recipe-card-meta">
@@ -1209,7 +998,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="creamy-sausage-potato-sauerkraut-soup.md" class="recipe-card">
+      <a href="creamy-sausage-potato-sauerkraut-soup.html" class="recipe-card">
         <div class="recipe-card-icon">🥘</div>
         <h3>Creamy Sausage, Potato and Sauerkraut Soup</h3>
         <div class="recipe-card-meta">
@@ -1231,7 +1020,7 @@
 
     <div class="recipe-cards">
 
-      <a href="easy-italian-sliders.md" class="recipe-card">
+      <a href="easy-italian-sliders.html" class="recipe-card">
         <div class="recipe-card-icon">🥪</div>
         <h3>Easy Italian Sliders</h3>
         <div class="recipe-card-meta">
@@ -1241,7 +1030,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="keto-seared-duck-breast-with-orange-sauce.md" class="recipe-card">
+      <a href="keto-seared-duck-breast-with-orange-sauce.html" class="recipe-card">
         <div class="recipe-card-icon">🦆</div>
         <h3>Keto Seared Duck Breast with Orange Sauce</h3>
         <div class="recipe-card-meta">
@@ -1254,10 +1043,7 @@
     </div>
   </div>
 
-  <footer>
-    Family Recipes Collection &nbsp;·&nbsp; Made with love in Frederick, MD<br>
-    <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
-  </footer>
+  {%- include footer.html %}
 
 </div>
 </body>

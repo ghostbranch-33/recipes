@@ -1,0 +1,46 @@
+title: Family Recipes Collection
+description: Family and holiday recipes preserved in plain text.
+baseurl: /recipes
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-relative-links
+
+optional_front_matter:
+  remove_originals: true
+
+relative_links:
+  enabled: true
+  collections: false
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: recipe
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - README.md
+  - CLAUDE.md
+  - "*.pdf"
+  - .idea
+  - .DS_Store
+  - .github
+  - low-carb-meal-plans-and-recipies.pdf
+  - single-page-recipes
+  - multi-page-recipes
+
+liquid:
+  error_mode: warn
+  strict_filters: false

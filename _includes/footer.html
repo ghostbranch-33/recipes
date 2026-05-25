@@ -1,0 +1,32 @@
+{%- comment -%}
+  Shared site footer.
+
+  Behavior:
+    - If page front matter sets `footer_text` (raw HTML), that is
+      used verbatim. The default GitHub link is hidden unless
+      `footer_show_github: true` is also set.
+    - Otherwise, the standard "Family Recipes Collection..."
+      blurb is shown along with the GitHub link, unless
+      `footer_show_github: false` is set.
+
+  Front-matter examples:
+    footer_text: "Easter 2026 &nbsp;&middot;&nbsp; 10 guests &nbsp;&middot;&nbsp; Made with love in Frederick, MD"
+
+    footer_text: "From the <a href='../'>recipe archive</a>"
+    footer_show_github: false
+{%- endcomment -%}
+<footer>
+{%- if page.footer_text %}
+  {{ page.footer_text }}
+  {%- if page.footer_show_github == true %}
+  <br>
+  <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
+  {%- endif %}
+{%- else %}
+  Family Recipes Collection &nbsp;&middot;&nbsp; Made with love in Frederick, MD
+  {%- if page.footer_show_github != false %}
+  <br>
+  <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
+  {%- endif %}
+{%- endif %}
+</footer>

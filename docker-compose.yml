@@ -1,0 +1,20 @@
+services:
+  jekyll:
+    image: docker.io/library/ruby:3.2
+    working_dir: /site
+    volumes:
+      - .:/site:Z
+    environment:
+      HOME: /site
+      BUNDLE_PATH: /site/vendor/bundle
+      JEKYLL_ENV: development
+    ports:
+      - "4000:4000"
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        bundle config set --local path 'vendor/bundle'
+        bundle install --jobs=4 --retry=2
+        exec bundle exec jekyll serve --host 0.0.0.0 --baseurl '' --force_polling

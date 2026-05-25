@@ -1,0 +1,33 @@
+{%- comment -%}
+  Shared <head> contents for all HTML pages.
+
+  Parameters:
+    title      - Optional title override. If not given, falls
+                 back to page.title, then site.title.
+    extra_css  - Optional comma-separated list of stylesheet hrefs
+                 to include AFTER site.css. Each href is run through
+                 `relative_url`, so use site-absolute paths
+                 (e.g. "/assets/category-index.css").
+
+  Examples:
+    {% include head.html %}
+    {% include head.html extra_css="/assets/category-index.css, /assets/shopping-list.css" %}
+    {% include head.html title="My Recipe · Family Recipes" %}
+{%- endcomment -%}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ include.title | default: page.title | default: site.title }}</title>
+{%- if page.description %}
+<meta name="description" content="{{ page.description | escape }}">
+{%- endif %}
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+{%- if include.extra_css %}
+  {%- assign sheets = include.extra_css | split: "," %}
+  {%- for href in sheets %}
+    {%- assign trimmed = href | strip %}
+    {%- if trimmed != "" %}
+<link rel="stylesheet" href="{{ trimmed | relative_url }}">
+    {%- endif %}
+  {%- endfor %}
+{%- endif %}

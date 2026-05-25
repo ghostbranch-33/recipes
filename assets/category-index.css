@@ -1,0 +1,223 @@
+/* ============================================================
+   Family Recipes - Category index page styles
+   ------------------------------------------------------------
+   Shared CSS for the 8 category landing pages:
+   breads, breakfast, condiments, desserts, dinner, lunch,
+   sides, snacks.
+
+   These pages share ~90% of their CSS; the small variations
+   (page max-width, accent color, grid auto-fit vs auto-fill,
+   compact-card sizing for dinner) are handled with
+   per-page inline overrides in the page's own <style> block.
+
+   Defaults chosen here:
+     .page max-width      -> 900px (override to 1000/1200 inline)
+     .recipe-cards grid   -> auto-fill (override to auto-fit inline)
+     .intro-note accent   -> --gold (override to --sage inline)
+
+   All :root tokens, body chrome, .back-link, and footer come
+   from site.css. Nothing in this file targets article.recipe -
+   that is recipe.css's territory.
+   ============================================================ */
+
+/* ----- Page max-width default ----- */
+.page {
+  max-width: 900px;
+}
+
+/* ----- Header block ----- */
+header {
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+
+.icon-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  letter-spacing: 0.2rem;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+}
+
+header h1 em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-top: 0.2rem;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: #a07850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.6rem;
+}
+
+/* ----- Intro note ----- */
+.intro-note {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 2.5rem;
+  font-size: 0.92rem;
+  color: #5a4a35;
+  line-height: 1.65;
+}
+
+/* ----- Section ----- */
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--brown);
+  white-space: nowrap;
+}
+
+.section-header .line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(to right, var(--border), transparent);
+}
+
+/* ----- Recipe cards grid ----- */
+.recipe-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.recipe-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  backdrop-filter: blur(4px);
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(90, 62, 40, 0.12);
+  border-color: var(--gold);
+}
+
+.recipe-card-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.recipe-card h3,
+.recipe-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--brown);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.recipe-card-subtitle {
+  font-size: 0.85rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.recipe-card-description {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #5a4a35;
+  margin-bottom: 1.2rem;
+}
+
+.recipe-card-meta {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.recipe-card-time {
+  font-size: 0.8rem;
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.meta-badge {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  color: #a07850;
+  font-weight: 600;
+}
+
+.cta-text {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--sage);
+  font-weight: 700;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ----- Empty state (used by some category pages) ----- */
+.empty-state {
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #8a7050;
+  font-style: italic;
+}
+
+/* ----- Mobile tweaks ----- */
+@media (max-width: 620px) {
+  header h1 {
+    font-size: 2rem;
+  }
+  .recipe-cards {
+    grid-template-columns: 1fr;
+  }
+}
