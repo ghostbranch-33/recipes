@@ -1,0 +1,369 @@
+/* ============================================================
+   Family Recipes - Shared design tokens and recipe layout CSS
+   Extracted from inline <style> blocks in chicken-recipes.html
+   and breakfast/index.html so rendered Markdown recipes match
+   the rest of the site.
+   ============================================================ */
+
+:root {
+  --cream: #fdf6ec;
+  --warm-white: #fefaf4;
+  --gold: #c8922a;
+  --gold-light: #e8b84b;
+  --sage: #6b8c6e;
+  --sage-light: #a8c5ab;
+  --dusty-rose: #c97d7d;
+  --brown: #5a3e28;
+  --ink: #2c2011;
+  --border: #e2cfa8;
+  --card-bg: rgba(255, 255, 255, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(200, 146, 42, 0.09) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(107, 140, 110, 0.11) 0%, transparent 55%);
+  font-family: 'Lato', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ----- Back link ----- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0.6rem 1rem;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--sage);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--sage);
+  color: var(--cream);
+  border-color: var(--sage);
+}
+
+/* ----- Article container ----- */
+article.recipe {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 2.25rem;
+  backdrop-filter: blur(4px);
+}
+
+/* ----- Headings (scoped to recipe article) ----- */
+article.recipe h1,
+article.recipe h2,
+article.recipe h3,
+article.recipe h4,
+article.recipe h5,
+article.recipe h6 {
+  font-family: 'Playfair Display', serif;
+  color: var(--brown);
+  line-height: 1.2;
+}
+
+article.recipe h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--brown);
+  text-align: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--border);
+}
+
+article.recipe h2 {
+  font-size: 1.6rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+article.recipe h3 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--gold);
+}
+
+article.recipe h4 {
+  font-size: 1.05rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--brown);
+  font-weight: 700;
+}
+
+article.recipe h5,
+article.recipe h6 {
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  color: var(--brown);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ----- Paragraphs and inline text ----- */
+article.recipe p {
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+article.recipe a {
+  color: var(--sage);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--sage-light);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+article.recipe a:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+article.recipe strong {
+  color: var(--brown);
+  font-weight: 700;
+}
+
+article.recipe em {
+  color: #5a4a35;
+}
+
+/* ----- Lists ----- */
+article.recipe ul,
+article.recipe ol {
+  margin: 0.75rem 0 1.25rem 1.5rem;
+  padding-left: 0.5rem;
+}
+
+article.recipe li {
+  margin-bottom: 0.4rem;
+  line-height: 1.6;
+}
+
+article.recipe ul ul,
+article.recipe ol ol,
+article.recipe ul ol,
+article.recipe ol ul {
+  margin-top: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+/* ----- Blockquote (used for recipe metadata: timing, servings) ----- */
+article.recipe blockquote {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 1rem 1.4rem;
+  margin: 1rem 0 1.75rem;
+  font-size: 0.95rem;
+  color: #5a4a35;
+  line-height: 1.65;
+  font-style: italic;
+}
+
+article.recipe blockquote p {
+  margin-bottom: 0.5rem;
+}
+
+article.recipe blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ----- Horizontal rule ----- */
+article.recipe hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+  margin: 2rem 0;
+}
+
+/* ----- Tables ----- */
+article.recipe table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.92rem;
+}
+
+article.recipe th,
+article.recipe td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+article.recipe th {
+  background: rgba(200, 146, 42, 0.08);
+  color: var(--brown);
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+article.recipe tr:last-child td {
+  border-bottom: none;
+}
+
+article.recipe tr:nth-child(even) td {
+  background: rgba(253, 246, 236, 0.6);
+}
+
+/* ----- Nutrition section: reflow Kramdown's single-row pipe-table as a responsive chip grid ----- */
+article.recipe h2[id="nutrition"] + table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.4rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  margin: 1rem 0 1.5rem;
+}
+
+article.recipe h2[id="nutrition"] + table tbody,
+article.recipe h2[id="nutrition"] + table tr {
+  display: contents;
+}
+
+article.recipe h2[id="nutrition"] + table td {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+article.recipe h2[id="nutrition"] + table td:nth-child(even) {
+  background: var(--warm-white);
+}
+
+article.recipe h2[id="nutrition"] + table td strong {
+  color: var(--brown);
+}
+
+/* ----- Code ----- */
+article.recipe code {
+  background: rgba(200, 146, 42, 0.12);
+  color: var(--brown);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-family: 'Menlo', 'Consolas', 'Liberation Mono', monospace;
+  font-size: 0.88em;
+}
+
+article.recipe pre {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--sage);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0 1.5rem;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+article.recipe pre code {
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  border-radius: 0;
+  font-size: 1em;
+}
+
+/* ----- Images ----- */
+article.recipe img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin: 1rem 0;
+  display: block;
+}
+
+/* ----- Footer (site-wide) ----- */
+footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: #b89a6a;
+  font-style: italic;
+}
+
+footer a {
+  color: var(--sage);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 620px) {
+  body {
+    padding: 1rem 0.5rem 3rem;
+  }
+
+  article.recipe {
+    padding: 1.5rem 1.25rem;
+  }
+
+  article.recipe h1 {
+    font-size: 1.8rem;
+  }
+
+  article.recipe h2 {
+    font-size: 1.35rem;
+  }
+
+  article.recipe h3 {
+    font-size: 1.1rem;
+  }
+
+  article.recipe table {
+    font-size: 0.85rem;
+  }
+
+  article.recipe th,
+  article.recipe td {
+    padding: 0.5rem 0.6rem;
+  }
+}

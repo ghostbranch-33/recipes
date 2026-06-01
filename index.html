@@ -1,39 +1,13 @@
+---
+title: Family Recipes Collection
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Family Recipes Collection</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+{%- include head.html title=page.title %}
 <style>
-  :root {
-    --cream: #fdf6ec;
-    --warm-white: #fefaf4;
-    --gold: #c8922a;
-    --gold-light: #e8b84b;
-    --sage: #6b8c6e;
-    --sage-light: #a8c5ab;
-    --dusty-rose: #c97d7d;
-    --brown: #5a3e28;
-    --ink: #2c2011;
-    --border: #e2cfa8;
-    --card-bg: rgba(255,255,255,0.65);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background-color: var(--cream);
-    background-image:
-      radial-gradient(ellipse at 15% 0%, rgba(200,146,42,0.09) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
-    font-family: 'Lato', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 2rem 1rem 4rem;
-  }
-
-  .page { max-width: 900px; margin: 0 auto; }
+  .page { max-width: 900px; }
 
   /* HEADER */
   header {
@@ -179,26 +153,6 @@
     margin-top: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-  }
-
-  footer {
-    text-align: center;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.78rem;
-    color: #b89a6a;
-    font-style: italic;
-  }
-
-  footer a {
-    color: var(--sage);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
   }
 
   @media (max-width: 620px) {
@@ -432,10 +386,7 @@
 
   </div>
 
-  <footer>
-    Family Recipes Collection &nbsp;·&nbsp; Made with love in Frederick, MD<br>
-    <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
-  </footer>
+{%- include footer.html %}
 
 </div>
 </body>

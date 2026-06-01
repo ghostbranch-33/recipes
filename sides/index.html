@@ -1,256 +1,22 @@
+---
+title: Side Dishes - Recipe Collection
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Side Dishes - Recipe Collection</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+{%- include head.html title=page.title extra_css="/assets/category-index.css" %}
 <style>
-  :root {
-    --cream: #fdf6ec;
-    --warm-white: #fefaf4;
-    --gold: #c8922a;
-    --gold-light: #e8b84b;
-    --sage: #6b8c6e;
-    --sage-light: #a8c5ab;
-    --brown: #5a3e28;
-    --ink: #2c2011;
-    --border: #e2cfa8;
-    --card-bg: rgba(255,255,255,0.65);
-  }
+  /* Per-page overrides only - the defaults live in /assets/category-index.css */
+  .page { max-width: 1000px; }
+  .intro-note { border-left-color: var(--sage); }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background-color: var(--cream);
-    background-image:
-      radial-gradient(ellipse at 15% 0%, rgba(200,146,42,0.09) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
-    font-family: 'Lato', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 2rem 1rem 4rem;
-  }
-
-  .page { max-width: 1000px; margin: 0 auto; }
-
-  /* HEADER */
-  header {
-    text-align: center;
-    padding: 2.5rem 2rem 2rem;
-    border-bottom: 2px solid var(--border);
-    margin-bottom: 2.5rem;
-  }
-
-  .icon-row {
-    display: flex;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    font-size: 1.4rem;
-    letter-spacing: 0.2rem;
-  }
-
-  header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.6rem;
-    font-weight: 700;
-    color: var(--brown);
-    line-height: 1.15;
-    margin-bottom: 0.3rem;
-  }
-
-  header h1 em {
-    display: block;
-    font-style: italic;
-    font-weight: 400;
-    font-size: 1.3rem;
-    color: var(--gold);
-    margin-top: 0.2rem;
-  }
-
-  .subtitle {
-    font-size: 0.88rem;
-    color: #a07850;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 0.6rem;
-  }
-
-  /* INTRO NOTE */
-  .intro-note {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--sage);
-    border-radius: 8px;
-    padding: 1.2rem 1.5rem;
-    margin-bottom: 2.5rem;
-    font-size: 0.92rem;
-    color: #5a4a35;
-    line-height: 1.65;
-  }
-
-  /* SECTION */
-  .section {
-    margin-bottom: 2.5rem;
-  }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .section-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    color: var(--brown);
-    white-space: nowrap;
-  }
-
-  .section-header .line {
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(to right, var(--border), transparent);
-  }
-
-  /* RECIPE CARDS */
-  .recipe-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .recipe-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    backdrop-filter: blur(4px);
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    transition: all 0.3s ease;
-    cursor: pointer;
-  }
-
-  .recipe-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(90, 62, 40, 0.12);
-    border-color: var(--gold);
-  }
-
-  .recipe-card-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-    text-align: center;
-  }
-
-  .recipe-card h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    color: var(--brown);
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    text-align: center;
-    line-height: 1.3;
-  }
-
-  .recipe-card-subtitle {
-    font-size: 0.82rem;
-    color: var(--gold);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    text-align: center;
-    margin-bottom: 1rem;
-    font-weight: 600;
-  }
-
-  .recipe-card-description {
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: #5a4a35;
-    margin-bottom: 1.2rem;
-  }
-
-  .recipe-card-meta {
-    display: flex;
-    justify-content: center;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-  }
-
-  .meta-badge {
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 0.3rem 0.7rem;
-    font-size: 0.72rem;
-    color: #a07850;
-    font-weight: 600;
-  }
-
-  .cta-text {
-    text-align: center;
-    font-size: 0.88rem;
-    color: var(--sage);
-    font-weight: 700;
-    margin-top: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  /* BACK LINK */
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-    padding: 0.6rem 1rem;
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--sage);
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-  }
-
-  .back-link:hover {
-    background: var(--sage);
-    color: var(--cream);
-    border-color: var(--sage);
-  }
-
-  footer {
-    text-align: center;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.78rem;
-    color: #b89a6a;
-    font-style: italic;
-  }
-
-  footer a {
-    color: var(--sage);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 620px) {
-    header h1 { font-size: 2rem; }
-    .recipe-cards { grid-template-columns: 1fr; }
-  }
+  /* Slightly tighter card sizing */
+  .recipe-cards { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .recipe-card h3 { font-size: 1.4rem; line-height: 1.3; }
+  .recipe-card-subtitle { font-size: 0.82rem; }
+  .recipe-card-meta { gap: 0.6rem; }
+  .meta-badge { font-size: 0.72rem; }
 </style>
 </head>
 <body>
@@ -277,7 +43,7 @@
 
     <div class="recipe-cards">
 
-      <a href="adriennes-cucumber-salad.md" class="recipe-card">
+      <a href="adriennes-cucumber-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥒</div>
         <h3>Adrienne's Cucumber Salad</h3>
         <div class="recipe-card-subtitle">Sweet & Tangy</div>
@@ -292,7 +58,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="asian-cucumber-salad.md" class="recipe-card">
+      <a href="asian-cucumber-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥒</div>
         <h3>Asian Cucumber Salad</h3>
         <div class="recipe-card-subtitle">Quick & Easy</div>
@@ -307,7 +73,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="minty-cucumber-salad.md" class="recipe-card">
+      <a href="minty-cucumber-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥒</div>
         <h3>Minty Cucumber Salad</h3>
         <div class="recipe-card-subtitle">Refreshing</div>
@@ -321,7 +87,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="easy-greek-bean-salad-with-marinated-beans.md" class="recipe-card">
+      <a href="easy-greek-bean-salad-with-marinated-beans.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Easy Greek Bean Salad</h3>
         <div class="recipe-card-subtitle">Mediterranean</div>
@@ -336,7 +102,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="kasha-and-black-bean-salad.md" class="recipe-card">
+      <a href="kasha-and-black-bean-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Kasha and Black Bean Salad</h3>
         <div class="recipe-card-subtitle">Hearty & Flavorful</div>
@@ -350,7 +116,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="mikes-moms-potato-salad.md" class="recipe-card">
+      <a href="mikes-moms-potato-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥔</div>
         <h3>Mike's Mom's Potato Salad</h3>
         <div class="recipe-card-subtitle">Classic</div>
@@ -364,7 +130,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="moms-best-macaroni-salad.md" class="recipe-card">
+      <a href="moms-best-macaroni-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🍝</div>
         <h3>Mom's Best Macaroni Salad</h3>
         <div class="recipe-card-subtitle">Sweet & Tart</div>
@@ -379,7 +145,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="cucumber-tomato-salad.md" class="recipe-card">
+      <a href="cucumber-tomato-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥒</div>
         <h3>Cucumber Tomato Salad</h3>
         <div class="recipe-card-subtitle">Thai-Inspired</div>
@@ -394,7 +160,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="shirazi-salad.md" class="recipe-card">
+      <a href="shirazi-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥗</div>
         <h3>Shirazi Salad</h3>
         <div class="recipe-card-subtitle">Persian</div>
@@ -409,7 +175,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="broccoli-salad.md" class="recipe-card">
+      <a href="broccoli-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥦</div>
         <h3>Broccoli Salad</h3>
         <div class="recipe-card-subtitle">With Bacon & Cranberries</div>
@@ -424,7 +190,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="easy-asian-cucumber-salad.md" class="recipe-card">
+      <a href="easy-asian-cucumber-salad.html" class="recipe-card">
         <div class="recipe-card-icon">🥒</div>
         <h3>Easy Asian Cucumber Salad</h3>
         <div class="recipe-card-subtitle">Tangy & Savory</div>
@@ -451,7 +217,7 @@
 
     <div class="recipe-cards">
 
-      <a href="broccoli-casserole.md" class="recipe-card">
+      <a href="broccoli-casserole.html" class="recipe-card">
         <div class="recipe-card-icon">🥦</div>
         <h3>Broccoli Casserole</h3>
         <div class="recipe-card-subtitle">Vegetarian</div>
@@ -466,7 +232,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="duck-fat-roasted-brussels-sprouts.md" class="recipe-card">
+      <a href="duck-fat-roasted-brussels-sprouts.html" class="recipe-card">
         <div class="recipe-card-icon">🌿</div>
         <h3>Duck Fat-Roasted Brussels Sprouts</h3>
         <div class="recipe-card-subtitle">Gourmet</div>
@@ -481,7 +247,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="honey-sriracha-brussels-sprouts.md" class="recipe-card">
+      <a href="honey-sriracha-brussels-sprouts.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Honey Sriracha Brussels Sprouts</h3>
         <div class="recipe-card-subtitle">Sweet & Spicy</div>
@@ -497,7 +263,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="keto-cauliflower-mash-with-sour-cream-and-chives.md" class="recipe-card">
+      <a href="keto-cauliflower-mash-with-sour-cream-and-chives.html" class="recipe-card">
         <div class="recipe-card-icon">🥬</div>
         <h3>Keto Cauliflower Mash</h3>
         <div class="recipe-card-subtitle">Low Carb</div>
@@ -512,7 +278,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="green-bean-casserole-amandine.md" class="recipe-card">
+      <a href="green-bean-casserole-amandine.html" class="recipe-card">
         <div class="recipe-card-icon">🫛</div>
         <h3>Green Bean Casserole Amandine</h3>
         <div class="recipe-card-subtitle">Elegant</div>
@@ -527,7 +293,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="brown-sugar-glazed-carrots.md" class="recipe-card">
+      <a href="brown-sugar-glazed-carrots.html" class="recipe-card">
         <div class="recipe-card-icon">🥕</div>
         <h3>Brown Sugar Glazed Carrots</h3>
         <div class="recipe-card-subtitle">Quick & Sweet</div>
@@ -542,7 +308,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="awesome-broccoli-cheese-casserole.md" class="recipe-card">
+      <a href="awesome-broccoli-cheese-casserole.html" class="recipe-card">
         <div class="recipe-card-icon">🥦</div>
         <h3>Awesome Broccoli-Cheese Casserole</h3>
         <div class="recipe-card-subtitle">Family Favorite</div>
@@ -557,7 +323,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="spinach-casserole.md" class="recipe-card">
+      <a href="spinach-casserole.html" class="recipe-card">
         <div class="recipe-card-icon">🍃</div>
         <h3>Spinach Casserole</h3>
         <div class="recipe-card-subtitle">Easy Side Dish</div>
@@ -572,7 +338,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="traditional-sweet-potato-casserole.md" class="recipe-card">
+      <a href="traditional-sweet-potato-casserole.html" class="recipe-card">
         <div class="recipe-card-icon">🍠</div>
         <h3>Traditional Sweet Potato Casserole</h3>
         <div class="recipe-card-subtitle">Holiday Classic</div>
@@ -587,7 +353,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="creamy-spinach.md" class="recipe-card">
+      <a href="creamy-spinach.html" class="recipe-card">
         <div class="recipe-card-icon">🌿</div>
         <h3>Creamy Spinach</h3>
         <div class="recipe-card-subtitle">Keto-Friendly</div>
@@ -602,7 +368,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="garlic-butter-mushrooms.md" class="recipe-card">
+      <a href="garlic-butter-mushrooms.html" class="recipe-card">
         <div class="recipe-card-icon">🍄</div>
         <h3>Garlic Butter Mushrooms</h3>
         <div class="recipe-card-subtitle">Restaurant-Quality</div>
@@ -617,7 +383,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="garlic-butter-broccoli.md" class="recipe-card">
+      <a href="garlic-butter-broccoli.html" class="recipe-card">
         <div class="recipe-card-icon">🥦</div>
         <h3>Garlic Butter Broccoli</h3>
         <div class="recipe-card-subtitle">Quick & Nutritious</div>
@@ -632,7 +398,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="cauliflower-rice.md" class="recipe-card">
+      <a href="cauliflower-rice.html" class="recipe-card">
         <div class="recipe-card-icon">🥬</div>
         <h3>Cauliflower Rice</h3>
         <div class="recipe-card-subtitle">Low-Carb Alternative</div>
@@ -647,7 +413,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="braised-napa-cabbage.md" class="recipe-card">
+      <a href="braised-napa-cabbage.html" class="recipe-card">
         <div class="recipe-card-icon">🥬</div>
         <h3>Braised Napa Cabbage</h3>
         <div class="recipe-card-subtitle">Asian-Inspired</div>
@@ -662,7 +428,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="sweet-potato-plantain-mash.md" class="recipe-card">
+      <a href="sweet-potato-plantain-mash.html" class="recipe-card">
         <div class="recipe-card-icon">🍠</div>
         <h3>Sweet Potato Plantain Mash</h3>
         <div class="recipe-card-subtitle">Naturally Sweet</div>
@@ -677,7 +443,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="fajita-vegetables.md" class="recipe-card">
+      <a href="fajita-vegetables.html" class="recipe-card">
         <div class="recipe-card-icon">🌶️</div>
         <h3>Fajita Vegetables</h3>
         <div class="recipe-card-subtitle">Grilled Perfection</div>
@@ -692,7 +458,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="roasted-eggplant-dip.md" class="recipe-card">
+      <a href="roasted-eggplant-dip.html" class="recipe-card">
         <div class="recipe-card-icon">🍆</div>
         <h3>Roasted Eggplant Dip</h3>
         <div class="recipe-card-subtitle">Middle Eastern</div>
@@ -719,7 +485,7 @@
 
     <div class="recipe-cards">
 
-      <a href="easy-oven-roasted-potatoes.md" class="recipe-card">
+      <a href="easy-oven-roasted-potatoes.html" class="recipe-card">
         <div class="recipe-card-icon">🥔</div>
         <h3>Easy Oven Roasted Potatoes</h3>
         <div class="recipe-card-subtitle">Simple & Delicious</div>
@@ -734,7 +500,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="roasted-red-potatoes-rosemary.md" class="recipe-card">
+      <a href="roasted-red-potatoes-rosemary.html" class="recipe-card">
         <div class="recipe-card-icon">🥔</div>
         <h3>Roasted Red Potatoes with Rosemary</h3>
         <div class="recipe-card-subtitle">Aromatic</div>
@@ -748,7 +514,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="oven-roasted-potatoes.md" class="recipe-card">
+      <a href="oven-roasted-potatoes.html" class="recipe-card">
         <div class="recipe-card-icon">🥔</div>
         <h3>Oven Roasted Potatoes</h3>
         <div class="recipe-card-subtitle">Crispy & Tangy</div>
@@ -763,7 +529,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="perfect-potato-gnocchi.md" class="recipe-card">
+      <a href="perfect-potato-gnocchi.html" class="recipe-card">
         <div class="recipe-card-icon">🥔</div>
         <h3>Perfect Potato Gnocchi</h3>
         <div class="recipe-card-subtitle">Homemade Italian</div>
@@ -790,7 +556,7 @@
 
     <div class="recipe-cards">
 
-      <a href="mexican-black-beans.md" class="recipe-card">
+      <a href="mexican-black-beans.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Mexican Black Beans</h3>
         <div class="recipe-card-subtitle">Quick & Easy</div>
@@ -805,7 +571,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="pressure-cooker-black-beans-chorizo.md" class="recipe-card">
+      <a href="pressure-cooker-black-beans-chorizo.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Pressure Cooker Black Beans with Chorizo</h3>
         <div class="recipe-card-subtitle">Spicy & Smoky</div>
@@ -820,7 +586,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="frijol-guisado-pure-de-pallares.md" class="recipe-card">
+      <a href="frijol-guisado-pure-de-pallares.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Frijol Guisado & Pure de Pallares</h3>
         <div class="recipe-card-subtitle">Peruvian</div>
@@ -834,7 +600,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="spanish-spicy-rice.md" class="recipe-card">
+      <a href="spanish-spicy-rice.html" class="recipe-card">
         <div class="recipe-card-icon">🍚</div>
         <h3>Spanish Spicy Rice</h3>
         <div class="recipe-card-subtitle">Spicy</div>
@@ -849,7 +615,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="southern-black-eyed-peas.md" class="recipe-card">
+      <a href="southern-black-eyed-peas.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Southern Black-Eyed Peas</h3>
         <div class="recipe-card-subtitle">Hoppin' John</div>
@@ -864,7 +630,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="black-beans.md" class="recipe-card">
+      <a href="black-beans.html" class="recipe-card">
         <div class="recipe-card-icon">🫘</div>
         <h3>Black Beans</h3>
         <div class="recipe-card-subtitle">Pressure Cooker</div>
@@ -879,7 +645,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="cilantro-lime-rice.md" class="recipe-card">
+      <a href="cilantro-lime-rice.html" class="recipe-card">
         <div class="recipe-card-icon">🍚</div>
         <h3>Cilantro Lime Rice</h3>
         <div class="recipe-card-subtitle">Zesty & Fresh</div>
@@ -894,7 +660,7 @@
         <div class="cta-text">View Recipe →</div>
       </a>
 
-      <a href="farro-arroz-rojo.md" class="recipe-card">
+      <a href="farro-arroz-rojo.html" class="recipe-card">
         <div class="recipe-card-icon">🍚</div>
         <h3>Farro "Arroz Rojo"</h3>
         <div class="recipe-card-subtitle">Nutritious Twist</div>
@@ -912,10 +678,7 @@
     </div>
   </div>
 
-  <footer>
-    Family Recipes Collection &nbsp;·&nbsp; Made with love in Frederick, MD<br>
-    <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
-  </footer>
+  {%- include footer.html %}
 
 </div>
 </body>

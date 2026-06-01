@@ -1,39 +1,13 @@
+---
+title: Low-Carb Meal Plan Collection
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Low-Carb Meal Plan Collection</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+{%- include head.html title=page.title extra_css="/assets/shopping-list.css" %}
 <style>
-  :root {
-    --cream: #fdf6ec;
-    --warm-white: #fefaf4;
-    --gold: #c8922a;
-    --gold-light: #e8b84b;
-    --sage: #6b8c6e;
-    --sage-light: #a8c5ab;
-    --dusty-rose: #c97d7d;
-    --brown: #5a3e28;
-    --ink: #2c2011;
-    --border: #e2cfa8;
-    --card-bg: rgba(255,255,255,0.65);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background-color: var(--cream);
-    background-image:
-      radial-gradient(ellipse at 15% 0%, rgba(200,146,42,0.09) 0%, transparent 55%),
-      radial-gradient(ellipse at 85% 100%, rgba(107,140,110,0.11) 0%, transparent 55%);
-    font-family: 'Lato', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 2rem 1rem 4rem;
-  }
-
-  .page { max-width: 1100px; margin: 0 auto; }
+  .page { max-width: 1100px; }
 
   /* HEADER */
   header {
@@ -89,29 +63,6 @@
     font-size: 0.93rem;
     color: #5a4a35;
     line-height: 1.65;
-  }
-
-  /* BACK LINK */
-  .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 2rem;
-    padding: 0.6rem 1rem;
-    background: var(--warm-white);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    text-decoration: none;
-    color: var(--sage);
-    font-size: 0.88rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-  }
-
-  .back-link:hover {
-    background: var(--sage);
-    color: var(--cream);
-    border-color: var(--sage);
   }
 
   /* SECTION */
@@ -319,26 +270,6 @@
 
   .recipe-meta div {
     padding: 0.2rem 0;
-  }
-
-  footer {
-    text-align: center;
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.78rem;
-    color: #b89a6a;
-    font-style: italic;
-  }
-
-  footer a {
-    color: var(--sage);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  footer a:hover {
-    text-decoration: underline;
   }
 
   @media (max-width: 768px) {
@@ -665,49 +596,49 @@
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Proteins</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chicken thigh with skin (6 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork chop (5 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Sirloin steak (4 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chorizo (3 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ribeye steak (4 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork belly (3 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ground beef (4 oz)</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Chicken thigh with skin (6 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Pork chop (5 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Sirloin steak (4 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Chorizo (3 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Ribeye steak (4 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Pork belly (3 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Ground beef (4 oz)</label></li>
           </ul>
         </div>
 
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Vegetables</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Spinach (2 cups)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cauliflower (2 cups)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Mushrooms (2 cups)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Asparagus (1 cup)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Brussels sprouts (1 cup)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bell peppers (2)</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Spinach (2 cups)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Cauliflower (2 cups)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Mushrooms (2 cups)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Asparagus (1 cup)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Brussels sprouts (1 cup)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Bell peppers (2)</label></li>
           </ul>
         </div>
 
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Fats & Dairy</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Heavy cream</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Avocados (2-3)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Butter</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Olive oil</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Macadamia nuts</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Almonds</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cheddar cheese</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cream cheese</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bacon (if needed)</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Heavy cream</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Avocados (2-3)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Butter</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Olive oil</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Macadamia nuts</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Almonds</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Cheddar cheese</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Cream cheese</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Bacon (if needed)</label></li>
           </ul>
         </div>
 
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Other</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Garlic</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Salt and pepper</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Eggs (2 large)</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Garlic</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Salt and pepper</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Eggs (2 large)</label></li>
           </ul>
         </div>
       </div>
@@ -720,50 +651,50 @@
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Proteins</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chicken thigh with skin (8 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork chops (10 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Chorizo (5 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ribeye steak (4 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Ground beef (4 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Pork belly (3 oz)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bacon (if needed)</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Chicken thigh with skin (8 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Pork chops (10 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Chorizo (5 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Ribeye steak (4 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Ground beef (4 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Pork belly (3 oz)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Bacon (if needed)</label></li>
           </ul>
         </div>
 
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Vegetables</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Zucchini (2 medium)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Mushrooms (2 cups)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Spinach (2 cups)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Bell peppers (3)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Broccoli (1 cup)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cauliflower (2 cups)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Lettuce (1/4 cup)</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Zucchini (2 medium)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Mushrooms (2 cups)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Spinach (2 cups)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Bell peppers (3)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Broccoli (1 cup)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Cauliflower (2 cups)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Lettuce (1/4 cup)</label></li>
           </ul>
         </div>
 
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Fats & Dairy</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Heavy cream</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Avocados (2-3)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Butter</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Olive oil</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cream cheese</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Cheddar cheese</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Sour cream</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Queso fresco</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Almonds</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Heavy cream</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Avocados (2-3)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Butter</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Olive oil</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Cream cheese</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Cheddar cheese</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Sour cream</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Queso fresco</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Almonds</label></li>
           </ul>
         </div>
 
         <div>
           <h4 style="font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 0.8rem; font-size: 1rem;">Other</h4>
           <ul style="list-style: none; padding-left: 0;">
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Eggs (if needed)</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Garlic</li>
-            <li style="padding: 0.3rem 0; font-size: 0.88rem;">□ Salt and pepper</li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Eggs (if needed)</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Garlic</label></li>
+            <li class="task-list-item" style="padding: 0.3rem 0; font-size: 0.88rem;"><label><input type="checkbox"> Salt and pepper</label></li>
           </ul>
         </div>
       </div>
@@ -771,11 +702,9 @@
 
   </div>
 
-  <footer>
-    Family Recipes Collection · Made with love in Frederick, MD<br>
-    <a href="https://github.com/ghostbranch-33/recipes" target="_blank" rel="noopener">View on GitHub</a>
-  </footer>
+{%- include footer.html %}
 
 </div>
+<script src="../assets/shopping-list.js" defer></script>
 </body>
 </html>

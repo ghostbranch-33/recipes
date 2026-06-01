@@ -1,0 +1,51 @@
+/* ============================================================
+   Interactive shopping-list styles
+   Targets BOTH:
+     - Kramdown GFM task-list output
+       (<ul class="task-list"><li class="task-list-item">
+         <input type="checkbox" disabled> ...</li></ul>)
+     - Legacy `.grocery-cat` lists in holidays/easter-2026/meal-plan.html
+   ============================================================ */
+
+/* ----- Kramdown task lists ----- */
+.task-list {
+  list-style: none;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.task-list-item {
+  padding: 0.25rem 0;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.task-list-item label {
+  display: inline;
+  cursor: pointer;
+  flex: 1;
+}
+
+.task-list-item input[type="checkbox"] {
+  accent-color: var(--sage, #6b8c6e);
+  width: 1rem;
+  height: 1rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+/* ----- Shared "checked" treatment ----- */
+.task-list-item.checked,
+.grocery-cat li.checked {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* ----- Legacy meal-plan grocery list ----- */
+.grocery-cat input[type="checkbox"] {
+  accent-color: var(--sage, #6b8c6e);
+  cursor: pointer;
+}

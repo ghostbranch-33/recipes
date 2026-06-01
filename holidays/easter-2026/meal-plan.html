@@ -1,40 +1,16 @@
+---
+title: "Easter Dinner 2026 — Meal Plan"
+layout: null
+footer_text: "Easter 2026 &nbsp;·&nbsp; 10 guests &nbsp;·&nbsp; Made with love in Frederick, MD"
+footer_show_github: false
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Easter Dinner 2026 — Meal Plan</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+{%- include head.html title=page.title extra_css="/assets/shopping-list.css" %}
 <style>
-  :root {
-    --cream: #fdf6ec;
-    --warm-white: #fefaf4;
-    --gold: #c8922a;
-    --gold-light: #e8b84b;
-    --sage: #6b8c6e;
-    --sage-light: #a8c5ab;
-    --dusty-rose: #c97d7d;
-    --brown: #5a3e28;
-    --ink: #2c2011;
-    --border: #e2cfa8;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background-color: var(--cream);
-    background-image: 
-      radial-gradient(ellipse at 20% 0%, rgba(200,146,42,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 100%, rgba(107,140,110,0.1) 0%, transparent 60%);
-    font-family: 'Lato', sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 2rem 1rem 4rem;
-  }
-
   .page {
     max-width: 900px;
-    margin: 0 auto;
   }
 
   /* HEADER */
@@ -400,14 +376,6 @@
     color: var(--brown);
     margin-bottom: 0.3rem;
     font-size: 0.85rem;
-  }
-
-  footer {
-    text-align: center;
-    margin-top: 3rem;
-    font-size: 0.78rem;
-    color: #b89a6a;
-    font-style: italic;
   }
 
   @media (max-width: 600px) {
@@ -818,30 +786,9 @@
     </div>
   </div>
 
-  <footer>Easter 2026 &nbsp;·&nbsp; 10 guests &nbsp;·&nbsp; Made with love in Frederick, MD</footer>
+{%- include footer.html %}
 
 </div>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const grid = document.querySelector('.grocery-grid');
-  const boxes = grid.querySelectorAll('input[type="checkbox"]');
-
-  boxes.forEach(function (cb) {
-    const saved = localStorage.getItem(cb.id);
-    if (saved === 'true') {
-      cb.checked = true;
-      cb.closest('li').classList.add('checked');
-    }
-  });
-
-  grid.addEventListener('change', function (e) {
-    if (e.target.type === 'checkbox') {
-      const li = e.target.closest('li');
-      li.classList.toggle('checked', e.target.checked);
-      localStorage.setItem(e.target.id, e.target.checked);
-    }
-  });
-});
-</script>
+<script src="../../assets/shopping-list.js" defer></script>
 </body>
 </html>

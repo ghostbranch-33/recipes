@@ -1,2 +1,9 @@
 single-page-recipes
 multi-page-recipes
+_site/
+.jekyll-cache/
+.jekyll-metadata
+vendor/
+Gemfile.lock
+.bundle/
+.idea/

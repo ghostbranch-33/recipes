@@ -1,0 +1,104 @@
+/* ============================================================
+   Family Recipes - Global site styles
+   ------------------------------------------------------------
+   Truly site-wide rules: design tokens, page chrome, body
+   background, back-link, footer.
+
+   Anything page-specific (recipe cards, section headers,
+   intro notes, headings) lives elsewhere - either in
+   category-index.css (category landing pages) or inline in
+   the per-page <style> block.
+
+   recipe.css remains the source of truth for article.recipe
+   content; nothing here should conflict with it.
+   ============================================================ */
+
+:root {
+  --cream: #fdf6ec;
+  --warm-white: #fefaf4;
+  --gold: #c8922a;
+  --gold-light: #e8b84b;
+  --sage: #6b8c6e;
+  --sage-light: #a8c5ab;
+  --dusty-rose: #c97d7d;
+  --brown: #5a3e28;
+  --ink: #2c2011;
+  --border: #e2cfa8;
+  --card-bg: rgba(255, 255, 255, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(200, 146, 42, 0.09) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(107, 140, 110, 0.11) 0%, transparent 55%);
+  font-family: 'Lato', sans-serif;
+  color: var(--brown);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  line-height: 1.6;
+}
+
+/* ----- Page wrapper -----
+   Per-page max-width is set inline (900px / 1000px / 1200px)
+   so that this base rule stays width-agnostic. */
+.page {
+  margin: 0 auto;
+}
+
+/* ----- Back link ----- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0.6rem 1rem;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--sage);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.back-link:hover {
+  background: var(--sage);
+  color: var(--cream);
+  border-color: var(--sage);
+}
+
+/* ----- Footer ----- */
+footer {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: #b89a6a;
+  font-style: italic;
+}
+
+footer a {
+  color: var(--sage);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ----- Mobile tweaks ----- */
+@media (max-width: 620px) {
+  body {
+    padding: 1.5rem 0.75rem 3rem;
+  }
+}
